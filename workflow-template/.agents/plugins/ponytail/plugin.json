@@ -1,0 +1,20 @@
+{
+  "name": "ponytail",
+  "displayName": "Ponytail",
+  "version": "1.0.0",
+  "description": "Lazy senior developer mode: YAGNI, simplest complete solution, standard library/platform first, zero bloat, and minimal diffs.",
+  "author": {
+    "name": "Dietrich Gebert",
+    "url": "https://github.com/DietrichGebert/ponytail"
+  },
+  "homepage": "https://github.com/DietrichGebert/ponytail",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DietrichGebert/ponytail"
+  },
+  "suggestedPrompts": [
+    "/ponytail full",
+    "/ponytail-review",
+    "/ponytail-audit"
+  ]
+}

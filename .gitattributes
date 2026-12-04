@@ -1,0 +1,25 @@
+# Enforce consistent line endings across macOS and Windows
+* text=auto eol=lf
+
+# Executables, scripts, and POSIX files must strictly use LF
+*.sh text eol=lf
+*.bash text eol=lf
+*.zsh text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+bin/software-factory text eol=lf
+bin/software-factory.js text eol=lf
+init-agent-workflow.sh text eol=lf
+
+# Windows command batch files require CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# PowerShell scripts can use CRLF or LF, keep consistent
+*.ps1 text eol=crlf

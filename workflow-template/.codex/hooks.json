@@ -1,0 +1,17 @@
+{
+  "description": "Check shell commands without overriding session permissions.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('node:path');const root=require('node:child_process').execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim();require(p.join(root,'.agents/scripts/command_guard.cjs'))\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

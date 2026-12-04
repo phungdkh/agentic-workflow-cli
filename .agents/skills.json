@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "path": "skills",
+      "include_only": [
+        "grilling",
+        "grill-me",
+        "grill-with-docs",
+        "domain-modeling"
+      ]
+    }
+  ]
+}

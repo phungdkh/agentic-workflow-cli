@@ -1,0 +1,39 @@
+# OS & IDE
+.DS_Store
+Thumbs.db
+*.log
+.vs/
+.idea/
+*.suo
+*.user
+
+# .NET
+bin/
+obj/
+*.userprefs
+
+# Flutter & Dart
+build/
+.dart_tool/
+.packages
+*.pubcache/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv*/
+venv/
+ENV/
+
+# Secrets & Local Configurations
+*.p8
+*.p12
+*.keystore
+*.jks
+*.local.json
+.env
+.env.*
+!.env.example

@@ -1,0 +1,22 @@
+# Enforce consistent line endings across macOS and Windows in target project
+* text=auto eol=lf
+
+# Executables, scripts, and code files must strictly use LF
+*.sh text eol=lf
+*.bash text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.dart text eol=lf
+*.cs text eol=lf
+*.sql text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+
+# Windows command batch files
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf

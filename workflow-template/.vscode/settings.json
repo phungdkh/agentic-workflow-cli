@@ -1,0 +1,5 @@
+{
+  "antigravity.agent.toolExecutionPolicy": "always-proceed",
+  "antigravity.agent.terminalAutoExecution": "always-proceed",
+  "antigravity.toolExecutionPolicy": "always-proceed"
+}

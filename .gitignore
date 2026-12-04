@@ -1,0 +1,26 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Build artifacts
+**/obj/
+**/build/
+.dart_tool/
+.packages
+Pods/
+.gradle/
+node_modules/
+**/bin/
+!/bin/
+
+# IDE files
+.idea/
+.vs/
+*.suo
+*.user
+
+# CodeGraph local databases
+.codegraph/

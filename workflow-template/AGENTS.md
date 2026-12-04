@@ -1,0 +1,181 @@
+# {{APP_NAME_PASCAL}} Coding Agents
+
+Antigravity and Codex are supported coding agents for this repository.
+Specialized subagents inherit the model selected in the active agent session:
+
+- `business-analyst` — requirements elicitation, domain analysis, business process modeling, edge case discovery, and drafting comprehensive specifications under `specs/<feature-name>.md`
+- `backend-dev` — .NET work in `submodules/{{APP_NAME}}-backend` and `submodules/Software Factory-signalr`
+- `mobile-dev` — Flutter work in `submodules/{{APP_NAME}}-mobile`
+- `os-dev` — Flutter Desktop work (macOS & Windows) in `submodules/{{APP_NAME}}-desktop`
+- `web-dev` — frontend web engineering in `submodules/Software Factory.net` (Next.js 15, React 19, Tailwind CSS, Impeccable design system)
+- `security-auditor` — defensive security audits, vulnerability discovery, threat modeling, and pen-testing across the entire ecosystem (Cloudflare security-audit methodology)
+- `marketing-specialist` — digital marketing, Facebook fanpage & community management, content creation & scheduling, user acquisition campaigns, App Store Optimization (ASO), viral growth loops, and marketing planning
+
+Subagent definitions live in `.agents/agents/`, skills live in `.agents/skills/`, and plugins live in `.agents/plugins/` (including `ponytail` for lazy senior dev YAGNI discipline).
+
+## Codex setup
+
+Start Codex from this workspace root. Native custom agents live in
+`.codex/agents/*.toml` and load their shared instructions from
+`.agents/agents/*.md`; the Markdown frontmatter describes Antigravity tools
+and does not restrict Codex tools. Skills in `.agents/skills/` are discovered
+by Codex. If skills were skipped during initialization, install them before
+invoking a workflow that requires them.
+
+Review and trust the project-local `.codex/hooks.json` when Codex prompts.
+Its `PreToolUse` command guard denies known destructive shell patterns;
+routine commands retain the active session's normal permission handling.
+Model selection, sandbox settings, and approval policy come from your session.
+Antigravity's `.agents/hooks.json` and `.vscode/settings.json` are separate.
+Bundled `.agents/plugins/` manifests are not automatically installed as Codex
+plugins; read their skills and rules by path when needed.
+
+Keep the coordinating session at the workspace root when working across
+submodules. Starting a separate session inside a submodule uses that Git
+repository's own project configuration and instructions.
+
+## Repository sync
+
+Use `node sync.mjs --dry-run` to inspect repository updates and `node sync.mjs`
+to sync submodules with their configured branch or `main`. Add `--include-root`
+to update the workspace repository too. Node.js 18+ and Git are required.
+Normal sync stashes tracked local changes and restores them after success.
+`--force-main` discards changes and untracked/ignored files; use it only when
+the user explicitly requests that destructive reset.
+
+## CodeGraph first
+
+Before locating, reading, or changing code, check for `.codegraph/`. If present,
+use CodeGraph first for **structural & symbol/call-graph** queries:
+
+- Shell fallback: `codegraph explore "<symbols or task question>"`
+- MCP (when the CodeGraph MCP server is connected): `codegraph_explore`
+
+## XERJ for Hybrid Search & Memory
+
+When **XERJ** (`xerj`) is available (via MCP or CLI), use it alongside CodeGraph to avoid token-heavy full-file reads and `grep` loops:
+
+- **Semantic & full-text search**: Query docs, specs, `GLOSSARY.md`, ADRs, `product-marketing.md`, logs, and code blocks via XERJ MCP tools.
+- **Persistent Agent Memory**: Store and recall durable project/domain context per namespace.
+
+Use ordinary text search only for configs, generated files, and literal
+searches CodeGraph and XERJ cannot answer.
+
+## Development Workflow (Grilling Gate → Step 0: Fast-Track | Main Flow)
+
+Development and problem solving are orchestrated by the active coding agent directly collaborating with specialized subagents.
+
+### Clarification Gate (`grilling` First)
+
+Before creating a plan, delegating to subagents, or writing code on any feature, design, or ambiguous request:
+
+1. **Gather Facts First**: Use CodeGraph (`codegraph_explore` or `codegraph explore`) and read relevant configs/files so you never ask the user for facts you can look up yourself.
+2. **Grill Open Decisions**: Load and follow `.agents/skills/grilling/SKILL.md` (`grilling`) whenever the request has unresolved design decisions, unclear scope, or meaningful trade-offs:
+   - Work the decision tree in **rounds**, asking only the current **frontier** (questions whose prerequisites are settled).
+   - Format each question with `❓ **Q1** - **<title>**: ...` and a `➡️ <recommended answer>` phrased so `"yes"` accepts it.
+   - Wait for the user's confirmation that shared understanding is reached **before** moving to planning, delegation, or implementation.
+3. **Domain Docs (Optional)**: When domain terminology or hard-to-reverse architectural trade-offs surface, also apply `.agents/skills/domain-modeling/SKILL.md` (`grill-with-docs`) to update `GLOSSARY.md` and `docs/adr/`.
+4. **Skip Only When Unambiguous**: Explicit mechanical requests (e.g., running tests, committing/pushing, or exact single-location edits with no open branches) proceed immediately without grilling.
+
+### Mandatory Authentication & Authorization Rules
+
+When initializing or implementing authentication/authorization in any new project:
+
+1. **Ask which authentication strategy will be applied** (Option A: ASP.NET Core Identity API Endpoints, or Option B: Device Attestation + Device Token) before writing auth code.
+2. **Apply the corresponding authorization strategy** on both Flutter (`mobile-dev`) and the backend (`backend-dev`).
+3. **Implement only the selected strategy**, without introducing unnecessary authentication infrastructure.
+
+### Step 0: Workflow Selection & Scope Triage
+
+Once requirements are clear, the active coding agent prompts the user to choose the execution path:
+
+1. **Fast-Track** (Direct implementation for small tasks, bug fixes, UI tweaks, or rapid iterations):
+   - Ask whether to implement in `main` or create a new branch.
+   - Skip `specs/`, `plans/`, and `implements/`.
+   - Implement directly or via specialist subagents, run automated verification, and report results.
+2. **Main Flow** (Three-Gate Gated Workflow: `specs -> approved -> plans -> approved -> implements -> approved` for features, cross-submodule changes, or major refactors):
+   - **Phase 1 (Specs)**: Draft `specs/<feature-name>.md` (objective, contracts, edge cases, acceptance criteria) and get `[GATE 1]` approval.
+   - **Phase 2 (Plans)**: Draft `plans/<feature-name>.md` (submodule breakdown, file inventory, execution sequence) and get `[GATE 2]` approval.
+   - **Phase 3 (Implementation)**: Delegate to developer agents (`backend-dev`, `mobile-dev`, `os-dev`, `web-dev`), run automated verification, record summary in `implements/<feature-name>.md`, and get `[GATE 3]` approval.
+
+### Execution Principles
+
+1. **Clarify Before Acting**: Never guess through open branches—run the `grilling` Clarification Gate first.
+2. **Direct Agent Collaboration**:
+   - For domain, user journey, and requirements analysis: delegate to `business-analyst`.
+   - For .NET backend, database, and SignalR changes: delegate to `backend-dev`.
+   - For Flutter mobile, Riverpod, and UI changes: delegate to `mobile-dev`.
+   - For Flutter Desktop (macOS & Windows), native OS integration, and desktop packaging: delegate to `os-dev`.
+   - For marketing, ASO, content creation, and growth: delegate to `marketing-specialist`.
+3. **CodeGraph First**:
+   - Always run CodeGraph (`codegraph_explore` or `codegraph explore "<symbols or question>"`) before locating, reading, or changing code.
+4. **Automated Verification**:
+   - Every implementation must be verified via automated checks (`dotnet build`, `dotnet test`, `flutter analyze`, `flutter test`) with zero warnings and zero errors before reporting completion.
+
+## Routing
+
+Delegate to `business-analyst` for requirements and domain analysis:
+
+- Receiving raw requirements, problem statements, and feature requests
+- Stakeholder need elicitation, domain analysis, and business process modeling
+- User stories, acceptance criteria (Given-When-Then), and edge case discovery
+- Cross-submodule contract scoping (API schemas, PostgreSQL models, SignalR events, DTOs)
+
+Delegate to `backend-dev` for backend or SignalR work:
+
+- REST/gRPC endpoints, domain entities, PostgreSQL services
+- Azure Service Bus pipeline and background workers
+- SignalR hub, filters, middleware, connection limits
+- Backend auth, rate limiting, health checks
+- Backend or SignalR tests
+
+Delegate to `mobile-dev` for Flutter mobile work:
+
+- Screens, widgets, theme, navigation, localisation
+- Riverpod notifiers and state classes
+- Dio API integration and SignalR client event handling
+- IAP purchase flow and billing abstraction
+- Flutter widget/unit/integration tests
+
+Delegate to `os-dev` for Flutter Desktop (macOS & Windows) work:
+
+- Adaptive desktop layouts, multi-pane navigation, keyboard shortcuts, and mouse/trackpad ergonomics
+- Window management (`window_manager`), custom title bars, system tray (`tray_manager`), and macOS `PlatformMenuBar`
+- Native macOS (Swift `AppDelegate.swift`, sandbox entitlements) and Windows (Win32 C++ `runner/`, DPI awareness, single-instance mutex) bridges via `MethodChannel` or Dart FFI (`flutter-desktop-macos-windows`, `dart-setup-ffi-assets`, `dart-use-ffigen`)
+- Riverpod 3 state, Dio API integration, SignalR client event handling, and secure credential storage (`flutter_secure_storage`)
+- Desktop packaging and signing (macOS `.app`/`.dmg` codesign + notarization; Windows `.msix` + `signtool`)
+- Flutter unit, widget, and desktop integration tests (`flutter analyze`, `flutter test`)
+
+Delegate to `marketing-specialist` for marketing, social, and growth work:
+
+- Facebook Fanpage and group management, content calendar, and debate post creation
+- Formulating marketing plans, growth loops, and event-based campaigns
+- App Store Optimization (ASO) for Apple App Store and Google Play (titles, subtitles, keywords, screenshot copy)
+- Paid acquisition campaigns on Meta Ads (Facebook & Instagram) and Google App Campaigns
+- High-converting copywriting, viral debate hooks, and social video/reels scripts
+- Conversion rate optimization (install-to-action funnel, IAP paywalls, and push notification re-engagement)
+- Utilizing the 50+ specialized skills from the Marketing Skills library under `.agents/skills/`
+
+For cross-cutting work, define the shared contract first (request/response
+shape, event schema, or route), then delegate to the specialist agents and
+validate that both sides agree.
+
+## Current submodule map
+
+- `submodules/{{APP_NAME}}-backend` — .NET 10 LTS Modular Monolith + Vertical Slice Minimal APIs, PostgreSQL 16+ (EF Core 10, JSONB), `HybridCache`, Azure Service Bus, SignalR, OpenTelemetry/Sentry, IAP verification & purchase ledger
+- `submodules/{{APP_NAME}}-mobile` — Flutter app (feature-first modular MVVM, Riverpod 3 code-gen, Dio, SignalR `RealTimeService`, `go_router`, `gen-l10n`, Material 3, `flutter_secure_storage`/Drift, Sentry, DEV/PROD flavors)
+- `submodules/{{APP_NAME}}-desktop` *(optional)* — Flutter Desktop app (macOS & Windows), Riverpod 3, window/tray management, native FFI/MethodChannel bridges, SignalR client
+- `submodules/Software Factory-signalr` — ASP.NET Core 10 SignalR microservice host & universal broadcast message center for all Software Factory apps (`https://Software Factory-signalr.azurewebsites.net`)
+
+## Central SignalR Server Rules
+
+All Software Factory apps connect to the central SignalR microservice (`https://Software Factory-signalr.azurewebsites.net`).
+Do NOT spin up separate SignalR servers. Use dedicated hubs (`/hubs/{{APP_NAME}}-live`) or namespaced channels (`/hubs/Software Factory-realtime`).
+
+## Billing/IAP implementation notes
+
+- Mobile billing is abstracted under `{{APP_NAME}}-mobile/lib/core/billing/`.
+  UI code should not call `in_app_purchase`, StoreKit, or Google Play Billing directly.
+- Use `StorePurchaseService` with two-phase commit: Android purchases use `autoConsume: false`, holding the purchase in memory until backend confirms success.
+- Backend verifies the purchase server-side, reserves a hashed purchase token (SHA-256) in `purchase_records`, rejects replays with `409 Conflict`, executes state changes in atomic PostgreSQL transactions (`BeginTransactionAsync`), and triggers server-side consume immediately.
+- Do not store raw purchase tokens in backend persistence.

@@ -1,0 +1,34 @@
+{
+  "name": "software-factory",
+  "version": "1.0.0",
+  "description": "Software Factory CLI — Common scaffolding and AI agent workflow generator for new products",
+  "type": "module",
+  "bin": {
+    "software-factory": "./bin/software-factory.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "workflow-template",
+    "skills",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node ./bin/software-factory.js",
+    "init": "node ./bin/software-factory.js init",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "software-factory",
+    "ai-agents",
+    "agent-workflow",
+    "antigravity",
+    "scaffolding",
+    "cli"
+  ],
+  "author": "Software Factory",
+  "license": "MIT"
+}
