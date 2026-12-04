@@ -43,6 +43,7 @@ describe('New Subagents, Ponytail Plugin, Security Audit & Workflow Gates', () =
         skipSkills: true,
         skipSubmodules: true,
         noGit: true,
+        technologies: 'dotnet-api,flutter-mobile,flutter-desktop,react-web',
         yes: true,
       });
       const secAuditor = fs.readFileSync(path.join(tmpDir, '.agents', 'agents', 'security-auditor.md'), 'utf8');
@@ -77,6 +78,7 @@ describe('New Subagents, Ponytail Plugin, Security Audit & Workflow Gates', () =
         skipSkills: true,
         skipSubmodules: true,
         noGit: true,
+        technologies: 'dotnet-api,flutter-mobile,flutter-desktop,react-web',
         yes: true,
         impeccable: true,
         codegraph: true,

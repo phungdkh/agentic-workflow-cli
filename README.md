@@ -48,7 +48,7 @@ All three initializers generate support for both agents by default. Run `codex`
 from the generated workspace root, or open that root in the Codex app/IDE.
 
 - `AGENTS.md` provides shared workflow instructions.
-- `.codex/agents/*.toml` defines eight native Codex roles, loading the same
+- `.codex/agents/*.toml` defines the selected native Codex roles, loading the same
   `.agents/agents/*.md` role instructions used by Antigravity.
 - `.agents/skills/` contains shared skills discovered by Codex. `--skip-skills`
   skips the source skills library; install it before invoking dependent workflows.
@@ -119,16 +119,16 @@ npm install -g .
 
 ### Option 3: Direct Script Execution (Without npm linking)
 
-If you prefer to run standalone scripts without linking:
+Both scripts use the same Node.js 18+ initializer as the CLI, without requiring npm linking:
 
 - **macOS / Linux / WSL**:
   ```bash
-  ./init-agent-workflow.sh my-app -t ../my-app-ai-agents -y
+  ./init-agent-workflow.sh my-app --technologies dotnet-api,flutter-mobile -t ../my-app-ai-agents -y
   ```
 
 - **Windows PowerShell**:
   ```powershell
-  .\init-agent-workflow.ps1 -AppName my-app -TargetDir ..\my-app-ai-agents
+  .\init-agent-workflow.ps1 -AppName my-app -Technologies dotnet-api,flutter-mobile -TargetDir ..\my-app-ai-agents -Yes
   ```
 
 ### Option 4: Publishing to Registry (Optional)
@@ -159,65 +159,39 @@ cd C:\workspaces\my-app-ai-agents
 Software Factory init
 ```
 
-The CLI will prompt you interactively:
+All three entry points ask which technologies the product will use. Select one or
+more IDs, separated by commas, and choose whether to include the shared .NET
+SignalR service (off by default). Repository prompts cover only selected components.
 
-```text
-==================================================================
-🚀 Software Factory AI Agent Workflow Initializer
-==================================================================
+| Technology ID | Developer agent | Architecture file |
+|---|---|---|
+| `dotnet-api` | `backend-dev` | `.agents/architectures/dotnet-api.md` |
+| `flutter-mobile` | `mobile-dev` | `.agents/architectures/flutter-mobile.md` |
+| `flutter-desktop` | `os-dev` | `.agents/architectures/flutter-desktop.md` |
+| `react-web` | `web-dev` | `.agents/architectures/react-web.md` |
 
-? Application identifier (kebab-case): my-app
-? Application display name (My App): My Application
-? One-line app description / domain focus: Real-time application with AI agent workflow and cloud backend.
-? Target directory to initialize (.): .
-? Configure Git submodules (backend, mobile, Software Factory-signalr)? (Y/n): Y
-  Backend repository Git URL (git@github.com:your-org/my-app-backend.git): 
-  Mobile repository Git URL (git@github.com:your-org/my-app-mobile.git): 
-  Shared SignalR repository Git URL (git@github.com:your-org/Software Factory-signalr.git): 
-? Install complete 97 specialized skills suite into .agents/skills? (Y/n): Y
-? Initialize Git repository & create initial commit? (Y/n): Y
+Initialization writes `.agents/technology-stack.json` with the selected technologies,
+architecture references, developer agents, and repository paths. Matching Markdown
+and native Codex developer roles are installed alongside the shared business
+analysis, security, and marketing roles. With SignalR selected, `backend-dev` and
+the .NET architecture are also included, even for a client-only product.
+React web products use `submodules/<app>-web`; the architecture asks for Vite versus
+Next.js according to rendering requirements.
 
---- Plan Summary ---
-  App Identifier:     my-app
-  Display Name:       My Application (MyApp)
-  Description:        Real-time application with AI agent workflow and cloud backend.
-  Target Directory:   /path/to/my-app-ai-agents
-  Install Skills:     Yes (97 skills)
-  Submodules:         Enabled
-    • Backend:  git@github.com:your-org/my-app-backend.git
-    • Mobile:   git@github.com:your-org/my-app-mobile.git
-    • SignalR:  git@github.com:your-org/Software Factory-signalr.git
-  Git Commit:         Enabled
---------------------
-
-? Proceed with initialization? (Y/n): Y
-
-📦 Ensuring target directory...
-  Initialized git repository with branch main
-📄 Generating parameterized workflow and agent definitions...
-🧠 Installing skills library (97 skills)...
-  Skills installed into .agents/skills/
-🔗 Configuring submodules...
-  ✅ Linked Backend (submodules/my-app-backend)
-  ✅ Linked Mobile (submodules/my-app-mobile)
-  ✅ Linked Shared SignalR (submodules/Software Factory-signalr)
-💾 Recording initial commit in target repository...
-
-==================================================================
-🎉 Successfully initialized My Application AI Agent Workflow!
-==================================================================
-```
+For an existing generated workspace, changing to a stack that excludes installed
+developer roles requires an explicit migration or a fresh target; initialization
+does not delete existing agent files.
 
 ### 2. Fast / Scripted Mode
 
-You can also pass arguments directly or use `-y` / `--yes` to accept defaults:
+Scripted runs (`--yes` or redirected input) require `--technologies`; the stack has no implicit default. Add `--with-signalr` to enable SignalR. PowerShell accepts `-Technologies`, `-WithSignalR`, and `-Yes`.
 
 ```bash
 # Initialize a new app specifying name and target directory:
-Software Factory init my-app --target ../my-app-ai-agents --display-name "My Application" -y
+software-factory init my-app --technologies dotnet-api,flutter-mobile --target ../my-app-ai-agents --display-name "My Application" -y
 
 # Skip skills for an ultra-fast lightweight setup:
-Software Factory init my-app --skip-skills -y
+software-factory init my-app --technologies react-web --skip-skills --skip-submodules -y
 ```
 
 ### CLI Options
@@ -228,11 +202,16 @@ Software Factory init my-app --skip-skills -y
 | `-t, --target <dir>` | Path to target repository directory | Current directory (`.`) |
 | `-d, --display-name <name>` | Formatted display name (e.g. "My Application") | TitleCase of `app_name` |
 | `--desc <description>` | One-line app description and domain focus | Default platform description |
+| `--technologies <list>` | Comma-separated technology IDs from the table above | Required in scripted mode |
+| `--with-signalr` | Include the shared .NET SignalR service | `false` |
+| `--without-signalr` | Skip the SignalR prompt in interactive mode | |
+| `--backend-repo`, `--mobile-repo`, `--web-repo`, `--signalr-repo` | Custom Git URL for a selected component | SSH URL under `your-org` |
+| `--no-git` | Skip Git initialization and initial commit | `false` |
 | `--with-desktop` | Include optional desktop submodule (`<app>-desktop` for macOS & Windows) | `false` |
 | `--desktop-repo <url>` | Custom Git URL for the desktop submodule (implies `--with-desktop`) | `git@github.com:your-org/<app>-desktop.git` |
 | `--skip-skills` | Skip installing the 97 skills library | `false` |
 | `--skip-submodules` | Skip git submodule configuration | `false` |
-| `-y, --yes` | Non-interactive mode (use defaults) | `false` |
+| `-y, --yes` | Non-interactive mode (requires `--technologies`) | `false` |
 | `-h, --help` | Display command-line help | |
 | `-v, --version` | Output current CLI version | |
 
@@ -245,17 +224,20 @@ Running `Software Factory init` generates a self-contained AI agent workspace:
 | Component | Path | Purpose |
 |---|---|---|
 | **Workflow Rules** | `AGENTS.md` | Shared rules, `grilling` clarification gate, CodeGraph-first instructions, and submodule routing for Antigravity and Codex. |
-| **Codex Configuration** | `.codex/agents/*.toml`, `.codex/hooks.json` | Eight native agent roles and a shell command guard; inherits session model and permissions. |
+| **Codex Configuration** | `.codex/agents/*.toml`, `.codex/hooks.json` | Selected developer roles, four shared roles, and a shell command guard; inherits session model and permissions. |
+| **Technology Selection** | `.agents/technology-stack.json` | Selected technologies, architecture references, roles, and submodule configuration. |
+| **Architectures** | `.agents/architectures/*.md` | Selected .NET, Flutter mobile/desktop, and React guidance, referenced by developer agents. |
 | **`business-analyst`** | `.agents/agents/business-analyst.md` | Requirements elicitation (`grilling` + `domain-modeling`), BPMN/Mermaid process modeling, and contract scoping. |
 | **`backend-dev`** | `.agents/agents/backend-dev.md` | ASP.NET Core 10 Minimal APIs, PostgreSQL 16+ (EF Core 10, JSONB), IMemoryCache, Service Bus worker, SignalR. |
 | **`mobile-dev`** | `.agents/agents/mobile-dev.md` | Flutter 3.x, Riverpod 3 code-gen, billing abstraction (two-phase commit), dynamic localization, SignalR client. |
 | **`os-dev`** | `.agents/agents/os-dev.md` | Flutter Desktop (macOS & Windows), adaptive desktop layouts, window/tray management, native FFI/MethodChannel bridges, desktop packaging & signing. |
+| **`web-dev`** | `.agents/agents/web-dev.md` | React and TypeScript, accessible forms, rendering strategy, API integration, and visual design. |
 | **`marketing-specialist`** | `.agents/agents/marketing-specialist.md` | Facebook Fanpage management, viral debate campaigns, App Store Optimization (ASO), paid ads, and growth loops. |
 | **Safety Guard Hook** | `.agents/hooks.json`<br/>`.agents/scripts/command_guard.cjs`<br/>`.agents/scripts/command_guard.py` | Cross-platform lifecycle `PreToolUse` hook protecting against destructive shell commands on macOS, Linux, and Windows. |
 | **Product Marketing** | `.agents/product-marketing.md` | Customized positioning, audience personas, brand voice, and operating rules for marketing. |
 | **IDE Settings** | `.vscode/settings.json` | Optimized execution policies for Antigravity. |
 | **Skills Library** | `.agents/skills/` | Complete library of 97 specialized skills (grilling, domain modeling, architecture, dotnet, flutter, desktop macOS/Windows, marketing). |
-| **Submodules** | `submodules/` | Standard submodules for backend, mobile, optional desktop (`<app>-desktop`), and central `Software Factory-signalr`. |
+| **Submodules** | `submodules/` | Only selected backend, mobile, desktop, and web components; central `Software Factory-signalr` is opt-in. |
 
 ---
 
@@ -273,13 +255,14 @@ Software Factory-cli/
 │   ├── utils.js                 # Case converters, template replacer, file copy utils
 │   └── colors.js                # ANSI terminal styling
 ├── package.json                 # npm CLI package definition ("bin": { "Software Factory": ... })
-├── init-agent-workflow.ps1      # Standalone PowerShell initializer (Windows & macOS pwsh)
-├── init-agent-workflow.sh       # Standalone Bash initializer (macOS, Linux, WSL)
+├── init-agent-workflow.ps1      # PowerShell entry point to the shared Node.js initializer
+├── init-agent-workflow.sh       # Bash entry point to the shared Node.js initializer
 ├── .gitattributes               # Cross-platform line-ending enforcement (LF vs CRLF)
 ├── workflow-template/           # Parameterized template files for new projects
 │   ├── AGENTS.md                # Template workflow instructions
 │   ├── .agents/
-│   │   ├── agents/              # 5 specialized subagent definitions
+│   │   ├── agents/              # Selectable developer and shared subagent definitions
+│   │   ├── architectures/       # Technology architecture source documents
 │   │   ├── scripts/             # command_guard.cjs (Node) & command_guard.py (Python)
 │   │   ├── hooks.json           # Antigravity hook configuration
 │   │   └── product-marketing.md # Product marketing context template

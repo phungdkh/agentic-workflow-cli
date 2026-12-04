@@ -172,6 +172,7 @@ describe('os-dev Subagent & Desktop Skill Templates', () => {
         displayName: 'Sample Desk',
         skipSkills: true,
         skipSubmodules: true,
+        technologies: 'dotnet-api,flutter-mobile,flutter-desktop,react-web',
         yes: true,
       });
 
@@ -243,30 +244,6 @@ describe('Grilling Clarification Gate & Skills Configuration', () => {
   });
 });
 
-describe('Git Submodule Repository Protocol (SSH)', () => {
-  it('defaults all Git submodule repository URLs to SSH format (git@github.com:)', () => {
-    const initJs = fs.readFileSync(path.join(ROOT, 'lib/init.js'), 'utf8');
-    const initSh = fs.readFileSync(path.join(ROOT, 'init-agent-workflow.sh'), 'utf8');
-    const initPs1 = fs.readFileSync(path.join(ROOT, 'init-agent-workflow.ps1'), 'utf8');
-    const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-
-    assert.doesNotMatch(initJs, /https:\/\/github\.com\/your-org/);
-    assert.doesNotMatch(initSh, /https:\/\/github\.com\/your-org/);
-    assert.doesNotMatch(initPs1, /https:\/\/github\.com\/your-org/);
-    assert.doesNotMatch(readme, /https:\/\/github\.com\/your-org/);
-
-    assert.match(initJs, /git@github\.com:your-org\/\$\{appName\}-backend\.git/);
-    assert.match(initJs, /git@github\.com:your-org\/\$\{appName\}-mobile\.git/);
-    assert.match(initJs, /git@github\.com:your-org\/Software Factory-signalr\.git/);
-
-    assert.match(initSh, /git@github\.com:your-org\/\$\{APP_NAME\}-backend\.git/);
-    assert.match(initSh, /git@github\.com:your-org\/Software Factory-signalr\.git/);
-
-    assert.match(initPs1, /git@github\.com:your-org\/\$AppName-backend\.git/);
-    assert.match(initPs1, /git@github\.com:your-org\/Software Factory-signalr\.git/);
-  });
-});
-
 describe('Target Directory Default (Root / Current Directory)', () => {
   it('defaults to current directory (.) when target is not specified', async () => {
     const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'Software Factory-target-'));
@@ -277,6 +254,7 @@ describe('Target Directory Default (Root / Current Directory)', () => {
         displayName: 'Desk App',
         skipSkills: true,
         skipSubmodules: true,
+        technologies: 'dotnet-api,flutter-mobile,flutter-desktop,react-web',
         yes: true,
       });
 

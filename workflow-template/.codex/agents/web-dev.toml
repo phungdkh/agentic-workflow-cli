@@ -1,3 +1,3 @@
 name = "web-dev"
-description = "Use for modern frontend web engineering in submodules/Software Factory.net — Next.js 15, React 19, TypeScript, Tailwind CSS, distinctive visual design (impeccable), accessibility, performance, and microsite sub-webs."
+description = "Use for modern frontend web engineering in submodules/{{APP_NAME}}-web — React, TypeScript, Tailwind CSS, distinctive visual design (impeccable), accessibility, performance, and microsite sub-webs."
 developer_instructions = "Read AGENTS.md at the workspace root, then read .agents/agents/web-dev.md and follow its role instructions for {{APP_NAME_PASCAL}}. Treat that file's YAML frontmatter as metadata for Antigravity; use the tools available in this Codex session. Resolve all paths from the workspace root. Follow the shared clarification gate before planning, delegation, or implementation. Inherit the parent session's model and permissions."

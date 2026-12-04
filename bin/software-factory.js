@@ -25,6 +25,10 @@ ${c.bold('COMMANDS:')}
   ${c.cyan('init')} [app_name]     Initialize the AI agent workflow in a repository (interactive by default)
 
 ${c.bold('OPTIONS:')}
+  ${c.yellow('--technologies <list>')}       Comma-separated: dotnet-api,flutter-mobile,flutter-desktop,react-web
+  ${c.yellow('--with-signalr')}              Include the shared .NET SignalR service (default: off)
+  ${c.yellow('--without-signalr')}           Skip the SignalR question in interactive setup
+  ${c.yellow('--backend-repo <url>')}        Custom backend Git URL (also --mobile-repo, --web-repo, --signalr-repo)
   ${c.yellow('-t, --target <dir>')}         Target directory path (defaults to current directory)
   ${c.yellow('-d, --display-name <name>')}   Display name of the application (e.g. "My Application")
   ${c.yellow('--desc <description>')}        One-line app description / domain focus
@@ -32,6 +36,7 @@ ${c.bold('OPTIONS:')}
   ${c.yellow('--desktop-repo <url>')}        Custom Git URL for the desktop submodule (implies --with-desktop)
   ${c.yellow('--skip-skills')}               Skip copying the 97 skills library
   ${c.yellow('--skip-submodules')}           Skip adding git submodules
+  ${c.yellow('--no-git')}                    Skip Git initialization and initial commit
   ${c.yellow('-y, --yes')}                   Non-interactive mode (use defaults for unprovided options)
   ${c.yellow('-v, --version')}               Output the version number
   ${c.yellow('-h, --help')}                  Display this help message
@@ -44,53 +49,43 @@ ${c.bold('EXAMPLES:')}
   $ ${c.green('software-factory init my-app')}
 
   ${c.dim('# Fast scripted initialization:')}
-  $ ${c.green('software-factory init my-app --target ./my-app-ai-agents -y')}
+  $ ${c.green('software-factory init my-app --technologies dotnet-api,flutter-mobile --target ./my-app-ai-agents -y')}
 `);
 }
 
 function parseOptions(rawArgs) {
   const options = {};
   const positional = [];
-
+  const valueOptions = {
+    '--technologies': 'technologies', '--backend-repo': 'backendRepo',
+    '--mobile-repo': 'mobileRepo', '--desktop-repo': 'desktopRepo',
+    '--web-repo': 'webRepo', '--signalr-repo': 'signalrRepo',
+    '-t': 'target', '--target': 'target', '-d': 'displayName', '--display-name': 'displayName',
+    '--desc': 'description', '--description': 'description',
+  };
+  const switches = {
+    '-h': 'help', '--help': 'help', '-v': 'version', '--version': 'version',
+    '-y': 'yes', '--yes': 'yes', '--skip-skills': 'skipSkills', '--skip-submodules': 'skipSubmodules',
+    '--no-git': 'noGit', '--with-desktop': 'withDesktop', '--with-signalr': 'withSignalr',
+    '--codegraph': 'codegraph', '--xerj': 'xerj', '--impeccable': 'impeccable',
+  };
   for (let i = 0; i < rawArgs.length; i++) {
     const arg = rawArgs[i];
-    if (arg === '-h' || arg === '--help') {
-      options.help = true;
-    } else if (arg === '-v' || arg === '--version') {
-      options.version = true;
-    } else if (arg === '-y' || arg === '--yes') {
-      options.yes = true;
-    } else if (arg === '--skip-skills') {
-      options.skipSkills = true;
-    } else if (arg === '--skip-submodules') {
-      options.skipSubmodules = true;
-    } else if (arg === '--with-desktop') {
-      options.withDesktop = true;
-    } else if (arg === '--codegraph') {
-      options.codegraph = true;
-    } else if (arg === '--xerj') {
-      options.xerj = true;
-    } else if (arg === '--desktop-repo') {
-      options.desktopRepo = rawArgs[++i];
-    } else if (arg.startsWith('--desktop-repo=')) {
-      options.desktopRepo = arg.split('=')[1];
-    } else if (arg === '-t' || arg === '--target') {
-      options.target = rawArgs[++i];
-    } else if (arg === '-d' || arg === '--display-name') {
-      options.displayName = rawArgs[++i];
-    } else if (arg === '--desc' || arg === '--description') {
-      options.description = rawArgs[++i];
-    } else if (arg.startsWith('--target=')) {
-      options.target = arg.split('=')[1];
-    } else if (arg.startsWith('--display-name=')) {
-      options.displayName = arg.split('=')[1];
-    } else if (arg.startsWith('--desc=')) {
-      options.description = arg.split('=')[1];
-    } else if (!arg.startsWith('-')) {
+    const [flag, ...inlineValue] = arg.split('=');
+    if (Object.hasOwn(valueOptions, flag)) {
+      const value = inlineValue.length ? inlineValue.join('=') : rawArgs[++i];
+      if (!value || value.startsWith('-')) throw new Error(flag + ' requires a value.');
+      options[valueOptions[flag]] = value;
+    } else if (arg === '--without-signalr') {
+      options.withSignalr = false;
+    } else if (Object.hasOwn(switches, arg)) {
+      options[switches[arg]] = true;
+    } else if (arg.startsWith('-')) {
+      throw new Error('Unknown option: ' + arg);
+    } else {
       positional.push(arg);
     }
   }
-
   return { options, positional };
 }
 
@@ -124,4 +119,7 @@ async function main() {
   }
 }
 
-main();
+main().catch(err => {
+  console.error(`\n${c.red('❌ Error:')} ${err.message}`);
+  process.exitCode = 1;
+});

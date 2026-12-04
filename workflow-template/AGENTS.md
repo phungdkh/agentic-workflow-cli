@@ -4,14 +4,36 @@ Antigravity and Codex are supported coding agents for this repository.
 Specialized subagents inherit the model selected in the active agent session:
 
 - `business-analyst` — requirements elicitation, domain analysis, business process modeling, edge case discovery, and drafting comprehensive specifications under `specs/<feature-name>.md`
-- `backend-dev` — .NET work in `submodules/{{APP_NAME}}-backend` and `submodules/Software Factory-signalr`
+<!-- if:backend -->
+- `backend-dev` — .NET work in the backend and/or shared SignalR paths listed in the selected submodule map
+<!-- endif -->
+<!-- if:flutter-mobile -->
 - `mobile-dev` — Flutter work in `submodules/{{APP_NAME}}-mobile`
+<!-- endif -->
+<!-- if:flutter-desktop -->
 - `os-dev` — Flutter Desktop work (macOS & Windows) in `submodules/{{APP_NAME}}-desktop`
-- `web-dev` — frontend web engineering in `submodules/Software Factory.net` (Next.js 15, React 19, Tailwind CSS, Impeccable design system)
+<!-- endif -->
+<!-- if:react-web -->
+- `web-dev` — React web engineering in `submodules/{{APP_NAME}}-web`
+<!-- endif -->
 - `security-auditor` — defensive security audits, vulnerability discovery, threat modeling, and pen-testing across the entire ecosystem (Cloudflare security-audit methodology)
 - `marketing-specialist` — digital marketing, Facebook fanpage & community management, content creation & scheduling, user acquisition campaigns, App Store Optimization (ASO), viral growth loops, and marketing planning
 
 Subagent definitions live in `.agents/agents/`, skills live in `.agents/skills/`, and plugins live in `.agents/plugins/` (including `ponytail` for lazy senior dev YAGNI discipline).
+
+## Selected technologies and architecture
+
+Read `.agents/technology-stack.json` before choosing agents or designing changes.
+Only the selected developer agents and architecture documents are installed; shared
+analysis, security, and marketing agents remain available. Apply routing and
+verification below only to selected components. If the technology choice changes,
+confirm the change with the user before updating the stack and its references.
+
+{{TECHNOLOGY_TABLE}}
+
+Read the matching architecture document before implementation. SignalR is optional
+and applies only when `signalr` is enabled in the stack file. Backend-specific
+authentication and billing rules apply only when those features are required.
 
 ## Codex setup
 
@@ -79,10 +101,10 @@ Before creating a plan, delegating to subagents, or writing code on any feature,
 
 ### Mandatory Authentication & Authorization Rules
 
-When initializing or implementing authentication/authorization in any new project:
+When the selected product uses a .NET backend and requires authentication/authorization:
 
 1. **Ask which authentication strategy will be applied** (Option A: ASP.NET Core Identity API Endpoints, or Option B: Device Attestation + Device Token) before writing auth code.
-2. **Apply the corresponding authorization strategy** on both Flutter (`mobile-dev`) and the backend (`backend-dev`).
+2. **Apply the corresponding authorization strategy** on the backend and any selected client technologies.
 3. **Implement only the selected strategy**, without introducing unnecessary authentication infrastructure.
 
 ### Step 0: Workflow Selection & Scope Triage
@@ -96,16 +118,25 @@ Once requirements are clear, the active coding agent prompts the user to choose 
 2. **Main Flow** (Three-Gate Gated Workflow: `specs -> approved -> plans -> approved -> implements -> approved` for features, cross-submodule changes, or major refactors):
    - **Phase 1 (Specs)**: Draft `specs/<feature-name>.md` (objective, contracts, edge cases, acceptance criteria) and get `[GATE 1]` approval.
    - **Phase 2 (Plans)**: Draft `plans/<feature-name>.md` (submodule breakdown, file inventory, execution sequence) and get `[GATE 2]` approval.
-   - **Phase 3 (Implementation)**: Delegate to developer agents (`backend-dev`, `mobile-dev`, `os-dev`, `web-dev`), run automated verification, record summary in `implements/<feature-name>.md`, and get `[GATE 3]` approval.
+   - **Phase 3 (Implementation)**: Delegate to the selected developer agents listed above, run automated verification, record summary in `implements/<feature-name>.md`, and get `[GATE 3]` approval.
 
 ### Execution Principles
 
 1. **Clarify Before Acting**: Never guess through open branches—run the `grilling` Clarification Gate first.
 2. **Direct Agent Collaboration**:
    - For domain, user journey, and requirements analysis: delegate to `business-analyst`.
+<!-- if:backend -->
    - For .NET backend, database, and SignalR changes: delegate to `backend-dev`.
+<!-- endif -->
+<!-- if:flutter-mobile -->
    - For Flutter mobile, Riverpod, and UI changes: delegate to `mobile-dev`.
-   - For Flutter Desktop (macOS & Windows), native OS integration, and desktop packaging: delegate to `os-dev`.
+<!-- endif -->
+<!-- if:flutter-desktop -->
+   - For Flutter Desktop, native OS integration, and desktop packaging: delegate to `os-dev`.
+<!-- endif -->
+<!-- if:react-web -->
+   - For React web engineering: delegate to `web-dev`.
+<!-- endif -->
    - For marketing, ASO, content creation, and growth: delegate to `marketing-specialist`.
 3. **CodeGraph First**:
    - Always run CodeGraph (`codegraph_explore` or `codegraph explore "<symbols or question>"`) before locating, reading, or changing code.
@@ -121,6 +152,7 @@ Delegate to `business-analyst` for requirements and domain analysis:
 - User stories, acceptance criteria (Given-When-Then), and edge case discovery
 - Cross-submodule contract scoping (API schemas, PostgreSQL models, SignalR events, DTOs)
 
+<!-- if:backend -->
 Delegate to `backend-dev` for backend or SignalR work:
 
 - REST/gRPC endpoints, domain entities, PostgreSQL services
@@ -129,6 +161,9 @@ Delegate to `backend-dev` for backend or SignalR work:
 - Backend auth, rate limiting, health checks
 - Backend or SignalR tests
 
+<!-- endif -->
+
+<!-- if:flutter-mobile -->
 Delegate to `mobile-dev` for Flutter mobile work:
 
 - Screens, widgets, theme, navigation, localisation
@@ -137,6 +172,9 @@ Delegate to `mobile-dev` for Flutter mobile work:
 - IAP purchase flow and billing abstraction
 - Flutter widget/unit/integration tests
 
+<!-- endif -->
+
+<!-- if:flutter-desktop -->
 Delegate to `os-dev` for Flutter Desktop (macOS & Windows) work:
 
 - Adaptive desktop layouts, multi-pane navigation, keyboard shortcuts, and mouse/trackpad ergonomics
@@ -146,6 +184,15 @@ Delegate to `os-dev` for Flutter Desktop (macOS & Windows) work:
 - Desktop packaging and signing (macOS `.app`/`.dmg` codesign + notarization; Windows `.msix` + `signtool`)
 - Flutter unit, widget, and desktop integration tests (`flutter analyze`, `flutter test`)
 
+<!-- endif -->
+
+<!-- if:react-web -->
+Delegate to `web-dev` for React web work:
+
+- Accessible pages, forms, routing, API integration, and rendering strategy
+- Web tests, performance, visual design, and localization
+
+<!-- endif -->
 Delegate to `marketing-specialist` for marketing, social, and growth work:
 
 - Facebook Fanpage and group management, content calendar, and debate post creation
@@ -160,18 +207,22 @@ For cross-cutting work, define the shared contract first (request/response
 shape, event schema, or route), then delegate to the specialist agents and
 validate that both sides agree.
 
-## Current submodule map
+## Selected submodule map
 
-- `submodules/{{APP_NAME}}-backend` — .NET 10 LTS Modular Monolith + Vertical Slice Minimal APIs, PostgreSQL 16+ (EF Core 10, JSONB), `HybridCache`, Azure Service Bus, SignalR, OpenTelemetry/Sentry, IAP verification & purchase ledger
-- `submodules/{{APP_NAME}}-mobile` — Flutter app (feature-first modular MVVM, Riverpod 3 code-gen, Dio, SignalR `RealTimeService`, `go_router`, `gen-l10n`, Material 3, `flutter_secure_storage`/Drift, Sentry, DEV/PROD flavors)
-- `submodules/{{APP_NAME}}-desktop` *(optional)* — Flutter Desktop app (macOS & Windows), Riverpod 3, window/tray management, native FFI/MethodChannel bridges, SignalR client
-- `submodules/Software Factory-signalr` — ASP.NET Core 10 SignalR microservice host & universal broadcast message center for all Software Factory apps (`https://Software Factory-signalr.azurewebsites.net`)
+{{SUBMODULE_MAP}}
 
+These are the selected component paths; `.agents/technology-stack.json` records
+whether Git submodule configuration was enabled during initialization.
+
+<!-- if:signalr -->
 ## Central SignalR Server Rules
 
 All Software Factory apps connect to the central SignalR microservice (`https://Software Factory-signalr.azurewebsites.net`).
 Do NOT spin up separate SignalR servers. Use dedicated hubs (`/hubs/{{APP_NAME}}-live`) or namespaced channels (`/hubs/Software Factory-realtime`).
 
+<!-- endif -->
+
+<!-- if:flutter-mobile -->
 ## Billing/IAP implementation notes
 
 - Mobile billing is abstracted under `{{APP_NAME}}-mobile/lib/core/billing/`.
@@ -179,3 +230,5 @@ Do NOT spin up separate SignalR servers. Use dedicated hubs (`/hubs/{{APP_NAME}}
 - Use `StorePurchaseService` with two-phase commit: Android purchases use `autoConsume: false`, holding the purchase in memory until backend confirms success.
 - Backend verifies the purchase server-side, reserves a hashed purchase token (SHA-256) in `purchase_records`, rejects replays with `409 Conflict`, executes state changes in atomic PostgreSQL transactions (`BeginTransactionAsync`), and triggers server-side consume immediately.
 - Do not store raw purchase tokens in backend persistence.
+
+<!-- endif -->

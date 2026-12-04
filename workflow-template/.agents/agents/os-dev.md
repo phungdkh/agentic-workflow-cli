@@ -51,28 +51,9 @@ Use them when the task matches their trigger:
 - `flutter-add-integration-test` — Flutter Driver end-to-end desktop tests
 - `flutter-add-widget-preview` — interactive widget previews
 
-## Key conventions
+## Architecture
 
-- Project Initialization (Desktop Only): When initializing a new Flutter desktop app, target **only** Windows, macOS, and Linux (`flutter create --platforms=windows,macos,linux`). Do not initialize `ios`, `android`, or `web` platforms.
-- State Management: Riverpod 3 with `@riverpod` / `@Riverpod(keepAlive: true)` code-gen, then run
-  `dart run build_runner build --delete-conflicting-outputs`.
-- Window & Input Ergonomics:
-  - Initialize `window_manager` before `runApp()`, enforce a sensible `minimumSize`, and persist/restore window geometry safely within visible screen bounds.
-  - Adapt shortcuts (`Cmd` on macOS vs `Ctrl` on Windows), support `PlatformMenuBar` on macOS, custom caption chrome on Windows, keyboard focus traversal, and right-click context menus.
-- Native OS Bridges:
-  - Keep macOS (`macos/Runner/AppDelegate.swift`, entitlements) and Windows (`windows/runner/flutter_window.cpp`, `main.cpp`, `package:win32` / FFI) isolated behind clean service interfaces in `lib/core/platform/`.
-  - Respect macOS App Sandbox entitlements (`com.apple.security.app-sandbox`, `network.client`, `files.user-selected.read-write`) and never write to read-only bundle or `Program Files` paths.
-- Network & Auth: All API calls go through the Dio instance from `createDio()`.
-  - `_LocaleInterceptor` injects `Accept-Language: {lang}` and `?lang={lang}`.
-  - `_DeviceAuthInterceptor` transparently handles device JWT token lifecycle (auto-refresh via `/api/device/refresh`, attaches `Authorization: Bearer <token>`).
-  - Store tokens and secrets in OS secure storage (`flutter_secure_storage` backed by macOS Keychain / Windows Credential Manager), never plaintext.
-- SignalR Streaming: `SignalRService` connects to shared `https://Software Factory-signalr.azurewebsites.net`.
-  - Dynamic text preservation: when live updates arrive, merge incoming numeric values into Riverpod state while strictly preserving in-memory localized strings.
-- Feature-First Layout: `features/{feature}/data/` | `domain/` | `presentation/`.
-- JSON fields match the backend's snake_case contract.
-- No hardcoded color literals — use theme tokens.
-- Never hardcode secrets — use `--dart-define` or OS secure storage.
-- `DEV_MODE` must never ship in production builds.
+Read `.agents/technology-stack.json`, then `.agents/architectures/flutter-desktop.md` before designing or implementing changes. Treat that architecture file as the source of technology conventions. Use only the selected product components and integrations.
 
 ## Validation
 
