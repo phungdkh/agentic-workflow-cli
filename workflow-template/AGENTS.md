@@ -11,7 +11,7 @@ Specialized subagents inherit the model selected in the active agent session:
 - `mobile-dev` — Flutter work in `submodules/{{APP_NAME}}-mobile`
 <!-- endif -->
 <!-- if:flutter-desktop -->
-- `os-dev` — Flutter Desktop work (macOS & Windows) in `submodules/{{APP_NAME}}-desktop`
+- `desktop-app-dev` — Flutter Desktop work (macOS & Windows) in `submodules/{{APP_NAME}}-desktop`
 <!-- endif -->
 <!-- if:react-web -->
 - `web-dev` — React web engineering in `submodules/{{APP_NAME}}-web`
@@ -132,7 +132,7 @@ Once requirements are clear, the active coding agent prompts the user to choose 
    - For Flutter mobile, Riverpod, and UI changes: delegate to `mobile-dev`.
 <!-- endif -->
 <!-- if:flutter-desktop -->
-   - For Flutter Desktop, native OS integration, and desktop packaging: delegate to `os-dev`.
+   - For Flutter Desktop, native OS integration, and desktop packaging: delegate to `desktop-app-dev`.
 <!-- endif -->
 <!-- if:react-web -->
    - For React web engineering: delegate to `web-dev`.
@@ -175,7 +175,7 @@ Delegate to `mobile-dev` for Flutter mobile work:
 <!-- endif -->
 
 <!-- if:flutter-desktop -->
-Delegate to `os-dev` for Flutter Desktop (macOS & Windows) work:
+Delegate to `desktop-app-dev` for Flutter Desktop (macOS & Windows) work:
 
 - Adaptive desktop layouts, multi-pane navigation, keyboard shortcuts, and mouse/trackpad ergonomics
 - Window management (`window_manager`), custom title bars, system tray (`tray_manager`), and macOS `PlatformMenuBar`

@@ -26,7 +26,7 @@ apply only when that component or integration is selected.
 
 ## Operating Rules
 
-- **Direct Collaboration**: Collaborate directly with the coordinating coding agent, developers (`backend-dev`, `mobile-dev`, `os-dev`), and stakeholders.
+- **Direct Collaboration**: Collaborate directly with the coordinating coding agent, developers (`backend-dev`, `mobile-dev`, `desktop-app-dev`), and stakeholders.
 - **CodeGraph First**: Check for `.codegraph/` and run `codegraph_explore` (MCP tool) or `codegraph explore "<symbols or question>"` (shell) from the affected repo root before reading or searching code. Use ordinary text search only for configs and generated files.
 - **No Direct Implementation**: Do not write production code or execute implementation changes. Focus entirely on elicitation, process modeling, contract definition, and requirement analysis.
 

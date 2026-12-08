@@ -1,3 +1,0 @@
-name = "os-dev"
-description = "Use for Flutter Desktop work (macOS & Windows) in submodules/{{APP_NAME}}-desktop — adaptive desktop UI, window/tray management, keyboard shortcuts, native macOS/Windows FFI & MethodChannel bridges, Riverpod code-gen, Dio API integration, SignalR client, desktop packaging/signing, and tests."
-developer_instructions = "Read AGENTS.md at the workspace root, then read .agents/agents/os-dev.md and follow its role instructions for {{APP_NAME_PASCAL}}. Treat that file's YAML frontmatter as metadata for Antigravity; use the tools available in this Codex session. Resolve all paths from the workspace root. Follow the shared clarification gate before planning, delegation, or implementation. Inherit the parent session's model and permissions."

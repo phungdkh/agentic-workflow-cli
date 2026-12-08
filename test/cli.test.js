@@ -138,19 +138,19 @@ describe('Command Guard Cross-Platform Safety Hook', () => {
   });
 });
 
-describe('os-dev Subagent & Desktop Skill Templates', () => {
-  it('defines os-dev subagent and references it in AGENTS.md', () => {
-    const osDevPath = path.join(ROOT, 'workflow-template/.agents/agents/os-dev.md');
+describe('desktop-app-dev Subagent & Desktop Skill Templates', () => {
+  it('defines desktop-app-dev subagent and references it in AGENTS.md', () => {
+    const desktopAppDevPath = path.join(ROOT, 'workflow-template/.agents/agents/desktop-app-dev.md');
     const agentsMdPath = path.join(ROOT, 'workflow-template/AGENTS.md');
-    assert.ok(fs.existsSync(osDevPath), 'os-dev.md template should exist');
+    assert.ok(fs.existsSync(desktopAppDevPath), 'desktop-app-dev.md template should exist');
 
-    const osDev = fs.readFileSync(osDevPath, 'utf8');
+    const desktopAppDev = fs.readFileSync(desktopAppDevPath, 'utf8');
     const agentsMd = fs.readFileSync(agentsMdPath, 'utf8');
 
-    assert.match(osDev, /^name:\s*os-dev$/m);
-    assert.match(osDev, /submodules\/\{\{APP_NAME\}\}-desktop\//);
-    assert.match(osDev, /flutter-desktop-macos-windows/);
-    assert.match(agentsMd, /`os-dev`/);
+    assert.match(desktopAppDev, /^name:\s*desktop-app-dev$/m);
+    assert.match(desktopAppDev, /submodules\/\{\{APP_NAME\}\}-desktop\//);
+    assert.match(desktopAppDev, /flutter-desktop-macos-windows/);
+    assert.match(agentsMd, /`desktop-app-dev`/);
     assert.match(agentsMd, /submodules\/\{\{APP_NAME\}\}-desktop/);
   });
 
@@ -164,7 +164,7 @@ describe('os-dev Subagent & Desktop Skill Templates', () => {
     assert.match(skill, /^---\r?\nname:\s*flutter-desktop-macos-windows\r?\ndescription:/);
   });
 
-  it('scaffolds os-dev.md with placeholders replaced during runInit', async () => {
+  it('scaffolds desktop-app-dev.md with placeholders replaced during runInit', async () => {
     const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'Software Factory-init-'));
     try {
       await runInit('sample-desk', {
@@ -176,15 +176,15 @@ describe('os-dev Subagent & Desktop Skill Templates', () => {
         yes: true,
       });
 
-      const generatedOsDev = fs.readFileSync(
-        path.join(tmpRoot, '.agents/agents/os-dev.md'),
+      const generatedDesktopAppDev = fs.readFileSync(
+        path.join(tmpRoot, '.agents/agents/desktop-app-dev.md'),
         'utf8'
       );
       const generatedAgents = fs.readFileSync(path.join(tmpRoot, 'AGENTS.md'), 'utf8');
 
-      assert.match(generatedOsDev, /SampleDesk desktop application/);
-      assert.match(generatedOsDev, /submodules\/sample-desk-desktop\//);
-      assert.equal(generatedOsDev.includes('{{APP_NAME}}'), false);
+      assert.match(generatedDesktopAppDev, /SampleDesk desktop application/);
+      assert.match(generatedDesktopAppDev, /submodules\/sample-desk-desktop\//);
+      assert.equal(generatedDesktopAppDev.includes('{{APP_NAME}}'), false);
       assert.match(generatedAgents, /submodules\/sample-desk-desktop/);
     } finally {
       fs.rmSync(tmpRoot, { recursive: true, force: true });

@@ -167,7 +167,7 @@ SignalR service (off by default). Repository prompts cover only selected compone
 |---|---|---|
 | `dotnet-api` | `backend-dev` | `.agents/architectures/dotnet-api.md` |
 | `flutter-mobile` | `mobile-dev` | `.agents/architectures/flutter-mobile.md` |
-| `flutter-desktop` | `os-dev` | `.agents/architectures/flutter-desktop.md` |
+| `flutter-desktop` | `desktop-app-dev` | `.agents/architectures/flutter-desktop.md` |
 | `react-web` | `web-dev` | `.agents/architectures/react-web.md` |
 
 Initialization writes `.agents/technology-stack.json` with the selected technologies,
@@ -230,7 +230,7 @@ Running `Software Factory init` generates a self-contained AI agent workspace:
 | **`business-analyst`** | `.agents/agents/business-analyst.md` | Requirements elicitation (`grilling` + `domain-modeling`), BPMN/Mermaid process modeling, and contract scoping. |
 | **`backend-dev`** | `.agents/agents/backend-dev.md` | ASP.NET Core 10 Minimal APIs, PostgreSQL 16+ (EF Core 10, JSONB), IMemoryCache, Service Bus worker, SignalR. |
 | **`mobile-dev`** | `.agents/agents/mobile-dev.md` | Flutter 3.x, Riverpod 3 code-gen, billing abstraction (two-phase commit), dynamic localization, SignalR client. |
-| **`os-dev`** | `.agents/agents/os-dev.md` | Flutter Desktop (macOS & Windows), adaptive desktop layouts, window/tray management, native FFI/MethodChannel bridges, desktop packaging & signing. |
+| **`desktop-app-dev`** | `.agents/agents/desktop-app-dev.md` | Flutter Desktop (macOS & Windows), adaptive desktop layouts, window/tray management, native FFI/MethodChannel bridges, desktop packaging & signing. |
 | **`web-dev`** | `.agents/agents/web-dev.md` | React and TypeScript, accessible forms, rendering strategy, API integration, and visual design. |
 | **`marketing-specialist`** | `.agents/agents/marketing-specialist.md` | Facebook Fanpage management, viral debate campaigns, App Store Optimization (ASO), paid ads, and growth loops. |
 | **Safety Guard Hook** | `.agents/hooks.json`<br/>`.agents/scripts/command_guard.cjs`<br/>`.agents/scripts/command_guard.py` | Cross-platform lifecycle `PreToolUse` hook protecting against destructive shell commands on macOS, Linux, and Windows. |
