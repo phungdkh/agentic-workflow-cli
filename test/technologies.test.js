@@ -45,7 +45,7 @@ describe('Technology and architecture selection', () => {
     const target = fs.mkdtempSync(path.join(os.tmpdir(), 'factory interactive-'));
     const descriptor = Object.getOwnPropertyDescriptor(process.stdin, 'isTTY');
     const originalCreate = readline.createInterface;
-    const answers = ['', 'react-web', 'yes', 'n', 'n', 'n', 'y'];
+    const answers = ['', '', '', 'react-web', 'yes', 'n', 'n', 'n', 'y'];
     const prompts = [];
     let closed = false;
     Object.defineProperty(process.stdin, 'isTTY', { value: true, configurable: true });
@@ -56,6 +56,7 @@ describe('Technology and architecture selection', () => {
     try {
       await runInit('interactive-app', { target, displayName: 'Interactive', description: 'Test product', skipSkills: true, skipSubmodules: true, noGit: true });
       verifySelection(target, ['react-web'], true);
+      assert.match(prompts[0], /Source control server/);
       assert.equal(prompts.filter(prompt => prompt.includes('Which technologies')).length, 2);
       assert.ok(prompts.some(prompt => prompt.includes('SignalR')));
       assert.equal(answers.length, 0);
@@ -132,8 +133,8 @@ describe('Technology and architecture selection', () => {
 
   const bash = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash';
   for (const shell of [
-    { name: 'Bash', executable: bash, args: [path.join(ROOT, 'init-agent-workflow.sh').replaceAll('\\', '/'), 'selected-app', '--technologies', 'react-web', '--skip-skills', '--skip-submodules', '--no-git', '-y'], targetFlag: '--target' },
-    { name: 'PowerShell', executable: 'pwsh', args: ['-NoProfile', '-File', path.join(ROOT, 'init-agent-workflow.ps1'), '-AppName', 'selected-app', '-Technologies', 'react-web', '-SkipSkills', '-SkipSubmodules', '-NoGit', '-Yes'], targetFlag: '-TargetDir' },
+    { name: 'Bash', executable: bash, args: [path.join(ROOT, 'init-agent-workflow.sh').replaceAll('\\', '/'), 'selected-app', '--source-server', 'gitlab', '--source-owner', 'team', '--technologies', 'react-web', '--skip-skills', '--skip-submodules', '--no-git', '-y'], targetFlag: '--target' },
+    { name: 'PowerShell', executable: 'pwsh', args: ['-NoProfile', '-File', path.join(ROOT, 'init-agent-workflow.ps1'), '-AppName', 'selected-app', '-SourceServer', 'gitlab', '-SourceOwner', 'team', '-Technologies', 'react-web', '-SkipSkills', '-SkipSubmodules', '-NoGit', '-Yes'], targetFlag: '-TargetDir' },
   ]) {
     const available = spawnSync(shell.executable, ['--version'], { stdio: 'ignore' }).status === 0;
     it(`filters roles and architectures through ${shell.name}`, { skip: !available }, () => {

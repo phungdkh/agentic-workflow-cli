@@ -196,8 +196,42 @@ software-factory init my-app --technologies react-web --skip-skills --skip-submo
 
 ### CLI Options
 
+Init asks for the source control server first: GitHub, Azure DevOps, GitLab,
+Bitbucket, or Other. It then asks for the organization/group/workspace and, for
+Azure DevOps, the project. Component SSH URL suggestions use that selection;
+explicit component URLs take precedence. GitHub remains the scripted default.
+
+Init configures source control MCP in `.codex/config.toml`, `.mcp.json` (Claude
+Code), and `.vscode/mcp.json` (GitHub Copilot), preserving unrelated MCP entries.
+See the generated `.agents/source-control.md` for authentication, required
+repository creation/write permissions, and provider CLI/API fallbacks when MCP
+does not expose repository creation. GitHub MCP uses `GITHUB_MCP_TOKEN` from the
+client environment; no token is written to tracked settings. Other built-in
+providers use client sign-in; Azure DevOps's local MCP requires Node.js 20+.
+
+Interactive init checks Git identity and remote access. Rerun
+`node .agents/scripts/check-source-control.mjs` inside the workspace or a component
+repository after configuring credentials. It checks origin read access and a
+push dry run, without changing the remote. MCP access must be verified in each
+client. Init reports authentication as pending rather than assuming permissions
+from configuration; it does not create remote repositories or push code.
+
+```bash
+software-factory init my-app --source-server azure-devops --source-owner my-org --source-project MyProject --technologies react-web -y
+software-factory init my-app --source-server gitlab --source-owner my-group --technologies react-web -y
+```
+
+PowerShell equivalents: `-SourceServer`, `-SourceOwner`, `-SourceProject`, `-McpUrl`.
+Use `--mcp-url` for a custom HTTPS MCP endpoint (required for Other). For Other,
+supply component Git URLs explicitly. Self-managed GitLab can use its own
+`https://gitlab.example.com/api/v4/mcp` endpoint.
+
 | Flag | Description | Default |
 |---|---|---|
+| `--source-server <provider>` | `github`, `azure-devops`, `gitlab`, `bitbucket`, `other` | `github` |
+| `--source-owner <namespace>` | Organization/group/workspace; required for scripted Azure DevOps | `your-org` |
+| `--source-project <project>` | Azure DevOps project | `your-project` |
+| `--mcp-url <https-url>` | Custom MCP endpoint without embedded credentials | Provider endpoint |
 | `[app_name]` | Application identifier in `kebab-case` | Prompts interactively / current dir |
 | `-t, --target <dir>` | Path to target repository directory | Current directory (`.`) |
 | `-d, --display-name <name>` | Formatted display name (e.g. "My Application") | TitleCase of `app_name` |

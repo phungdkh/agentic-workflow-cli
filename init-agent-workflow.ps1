@@ -11,6 +11,10 @@ param(
     [Parameter(Position = 1)]
     [string]$TargetDir,
     [string[]]$Technologies,
+    [string]$SourceServer,
+    [string]$SourceOwner,
+    [string]$SourceProject,
+    [string]$McpUrl,
     [string]$DisplayName,
     [string]$Description,
     [string]$BackendRepoUrl,
@@ -32,6 +36,8 @@ if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js 18+ 
 $cliArgs = @('init')
 if ($AppName) { $cliArgs += $AppName }
 $values = @{
+    '--source-server' = $SourceServer; '--source-owner' = $SourceOwner
+    '--source-project' = $SourceProject; '--mcp-url' = $McpUrl
     '--target' = $TargetDir; '--technologies' = ($Technologies -join ',')
     '--display-name' = $DisplayName; '--desc' = $Description
     '--backend-repo' = $BackendRepoUrl; '--mobile-repo' = $MobileRepoUrl

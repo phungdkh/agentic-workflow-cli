@@ -1,6 +1,8 @@
 # {{APP_NAME_PASCAL}} Coding Agents
 
 Antigravity and Codex are supported coding agents for this repository.
+Source control provider and MCP authentication instructions are in [.agents/source-control.md](.agents/source-control.md).
+Before repository creation or pushing development changes, verify the selected MCP client's access and Git credentials using that guide. Use provider CLI/API fallback where MCP lacks repository creation tools; follow the active session's permissions.
 Specialized subagents inherit the model selected in the active agent session:
 
 - `business-analyst` — requirements elicitation, domain analysis, business process modeling, edge case discovery, and drafting comprehensive specifications under `specs/<feature-name>.md`

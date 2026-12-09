@@ -25,6 +25,10 @@ ${c.bold('COMMANDS:')}
   ${c.cyan('init')} [app_name]     Initialize the AI agent workflow in a repository (interactive by default)
 
 ${c.bold('OPTIONS:')}
+  --source-server <provider>       github (default), azure-devops, gitlab, bitbucket, other
+  --source-owner <namespace>       Organization, group, or workspace (default: your-org)
+  --source-project <project>       Azure DevOps project (default: your-project)
+  --mcp-url <https-url>            Override MCP endpoint; required for other
   ${c.yellow('--technologies <list>')}       Comma-separated: dotnet-api,flutter-mobile,flutter-desktop,react-web
   ${c.yellow('--with-signalr')}              Include the shared .NET SignalR service (default: off)
   ${c.yellow('--without-signalr')}           Skip the SignalR question in interactive setup
@@ -57,6 +61,8 @@ function parseOptions(rawArgs) {
   const options = {};
   const positional = [];
   const valueOptions = {
+    '--source-server': 'sourceServer', '--source-owner': 'sourceOwner',
+    '--source-project': 'sourceProject', '--mcp-url': 'mcpUrl',
     '--technologies': 'technologies', '--backend-repo': 'backendRepo',
     '--mobile-repo': 'mobileRepo', '--desktop-repo': 'desktopRepo',
     '--web-repo': 'webRepo', '--signalr-repo': 'signalrRepo',
