@@ -12,8 +12,8 @@ Specialized subagents inherit the model selected in the active agent session:
 <!-- if:flutter-mobile -->
 - `mobile-dev` — Flutter work in `submodules/{{APP_NAME}}-mobile`
 <!-- endif -->
-<!-- if:flutter-desktop -->
-- `desktop-app-dev` — Flutter Desktop work (macOS & Windows) in `submodules/{{APP_NAME}}-desktop`
+<!-- if:tauri-desktop -->
+- `desktop-app-dev` — Tauri v2 + Rust desktop work (macOS, Windows & Linux) in `submodules/{{APP_NAME}}-desktop`
 <!-- endif -->
 <!-- if:react-web -->
 - `web-dev` — React web engineering in `submodules/{{APP_NAME}}-web`
@@ -133,8 +133,8 @@ Once requirements are clear, the active coding agent prompts the user to choose 
 <!-- if:flutter-mobile -->
    - For Flutter mobile, Riverpod, and UI changes: delegate to `mobile-dev`.
 <!-- endif -->
-<!-- if:flutter-desktop -->
-   - For Flutter Desktop, native OS integration, and desktop packaging: delegate to `desktop-app-dev`.
+<!-- if:tauri-desktop -->
+   - For Tauri v2 + Rust desktop, native OS integration, and desktop packaging: delegate to `desktop-app-dev`.
 <!-- endif -->
 <!-- if:react-web -->
    - For React web engineering: delegate to `web-dev`.
@@ -176,15 +176,15 @@ Delegate to `mobile-dev` for Flutter mobile work:
 
 <!-- endif -->
 
-<!-- if:flutter-desktop -->
-Delegate to `desktop-app-dev` for Flutter Desktop (macOS & Windows) work:
+<!-- if:tauri-desktop -->
+Delegate to `desktop-app-dev` for Tauri v2 + Rust desktop (macOS, Windows & Linux) work:
 
-- Adaptive desktop layouts, multi-pane navigation, keyboard shortcuts, and mouse/trackpad ergonomics
-- Window management (`window_manager`), custom title bars, system tray (`tray_manager`), and macOS `PlatformMenuBar`
-- Native macOS (Swift `AppDelegate.swift`, sandbox entitlements) and Windows (Win32 C++ `runner/`, DPI awareness, single-instance mutex) bridges via `MethodChannel` or Dart FFI (`flutter-desktop-macos-windows`, `dart-setup-ffi-assets`, `dart-use-ffigen`)
-- Riverpod 3 state, Dio API integration, SignalR client event handling, and secure credential storage (`flutter_secure_storage`)
-- Desktop packaging and signing (macOS `.app`/`.dmg` codesign + notarization; Windows `.msix` + `signtool`)
-- Flutter unit, widget, and desktop integration tests (`flutter analyze`, `flutter test`)
+- Rust backend architecture in `src-tauri/` (`commands/`, `services/`, `state.rs`, `error.rs`, `#[tauri::command]` handlers, `serde` snake_case DTOs, `tauri-plugin-*` integration)
+- Tauri v2 security: least-privilege capability ACLs (`src-tauri/capabilities/*.json`), strict CSP, input/path validation, and OS keyring/secure storage (`keyring` / `tauri-plugin-stronghold`)
+- Frontend UI and typed IPC wrappers (React + TypeScript + Vite by default) covering WebView2 (Windows), WKWebView (macOS), and WebKitGTK (Linux) differences
+- Window lifecycle, single-instance behavior, native menus, system tray icons, and cross-platform `CmdOrCtrl` shortcuts (`tauri-rust-desktop`)
+- Optional signed auto-updater (`tauri-plugin-updater`) and cross-OS packaging/signing (macOS `.app`/`.dmg` notarization, Windows `.msi`/NSIS signing, Linux `.AppImage`/`.deb`/`.rpm`)
+- Rust and frontend verification (`cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, frontend checks/build, and `tauri build`)
 
 <!-- endif -->
 

@@ -149,19 +149,19 @@ describe('desktop-app-dev Subagent & Desktop Skill Templates', () => {
 
     assert.match(desktopAppDev, /^name:\s*desktop-app-dev$/m);
     assert.match(desktopAppDev, /submodules\/\{\{APP_NAME\}\}-desktop\//);
-    assert.match(desktopAppDev, /flutter-desktop-macos-windows/);
+    assert.match(desktopAppDev, /tauri-rust-desktop/);
     assert.match(agentsMd, /`desktop-app-dev`/);
     assert.match(agentsMd, /submodules\/\{\{APP_NAME\}\}-desktop/);
   });
 
-  it('includes flutter-desktop-macos-windows skill with valid frontmatter and packaging reference', () => {
-    const skillPath = path.join(ROOT, 'skills/flutter-desktop-macos-windows/SKILL.md');
-    const refPath = path.join(ROOT, 'skills/flutter-desktop-macos-windows/references/macos-windows-packaging.md');
-    assert.ok(fs.existsSync(skillPath), 'flutter-desktop-macos-windows/SKILL.md should exist');
-    assert.ok(fs.existsSync(refPath), 'macos-windows-packaging.md reference should exist');
+  it('includes tauri-rust-desktop skill with valid frontmatter and packaging reference', () => {
+    const skillPath = path.join(ROOT, 'skills/tauri-rust-desktop/SKILL.md');
+    const refPath = path.join(ROOT, 'skills/tauri-rust-desktop/references/desktop-packaging.md');
+    assert.ok(fs.existsSync(skillPath), 'tauri-rust-desktop/SKILL.md should exist');
+    assert.ok(fs.existsSync(refPath), 'desktop-packaging.md reference should exist');
 
     const skill = fs.readFileSync(skillPath, 'utf8');
-    assert.match(skill, /^---\r?\nname:\s*flutter-desktop-macos-windows\r?\ndescription:/);
+    assert.match(skill, /^---\r?\nname:\s*tauri-rust-desktop\r?\ndescription:/);
   });
 
   it('scaffolds desktop-app-dev.md with placeholders replaced during runInit', async () => {
@@ -172,7 +172,7 @@ describe('desktop-app-dev Subagent & Desktop Skill Templates', () => {
         displayName: 'Sample Desk',
         skipSkills: true,
         skipSubmodules: true,
-        technologies: 'dotnet-api,flutter-mobile,flutter-desktop,react-web',
+        technologies: 'dotnet-api,flutter-mobile,tauri-desktop,react-web',
         yes: true,
       });
 
@@ -254,7 +254,7 @@ describe('Target Directory Default (Root / Current Directory)', () => {
         displayName: 'Desk App',
         skipSkills: true,
         skipSubmodules: true,
-        technologies: 'dotnet-api,flutter-mobile,flutter-desktop,react-web',
+        technologies: 'dotnet-api,flutter-mobile,tauri-desktop,react-web',
         yes: true,
       });
 

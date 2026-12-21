@@ -29,14 +29,14 @@ ${c.bold('OPTIONS:')}
   --source-owner <namespace>       Organization, group, or workspace (default: your-org)
   --source-project <project>       Azure DevOps project (default: your-project)
   --mcp-url <https-url>            Override MCP endpoint; required for other
-  ${c.yellow('--technologies <list>')}       Comma-separated: dotnet-api,flutter-mobile,flutter-desktop,react-web
+  ${c.yellow('--technologies <list>')}       Comma-separated: dotnet-api,flutter-mobile,tauri-desktop,react-web
   ${c.yellow('--with-signalr')}              Include the shared .NET SignalR service (default: off)
   ${c.yellow('--without-signalr')}           Skip the SignalR question in interactive setup
   ${c.yellow('--backend-repo <url>')}        Custom backend Git URL (also --mobile-repo, --web-repo, --signalr-repo)
   ${c.yellow('-t, --target <dir>')}         Target directory path (defaults to current directory)
   ${c.yellow('-d, --display-name <name>')}   Display name of the application (e.g. "My Application")
   ${c.yellow('--desc <description>')}        One-line app description / domain focus
-  ${c.yellow('--with-desktop')}              Include optional desktop submodule (<app>-desktop for macOS & Windows)
+  ${c.yellow('--with-desktop')}              Include optional desktop submodule (<app>-desktop for macOS, Windows & Linux)
   ${c.yellow('--desktop-repo <url>')}        Custom Git URL for the desktop submodule (implies --with-desktop)
   ${c.yellow('--skip-skills')}               Skip copying the 97 skills library
   ${c.yellow('--skip-submodules')}           Skip adding git submodules

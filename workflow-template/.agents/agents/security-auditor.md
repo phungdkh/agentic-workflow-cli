@@ -17,7 +17,7 @@ Work across all {{APP_NAME_TITLE}} submodules:
 - `submodules/{{APP_NAME}}-backend/` — ASP.NET Core 10 API, EF Core 10 with PostgreSQL 16+ (JSONB), Azure Service Bus worker, OpenIddict auth, IAP verification and purchase ledger.
 - `submodules/Software Factory-signalr/` — ASP.NET Core 10 SignalR microservice host & broadcast hub (`Software FactoryRealtimeHub`).
 - `submodules/{{APP_NAME}}-mobile/` — Flutter mobile application, Riverpod state management, store billing abstraction (`lib/core/billing/`), local storage, API & SignalR clients.
-- `submodules/{{APP_NAME}}-desktop/` — Flutter Desktop (macOS & Windows) application, native OS bridges, secure credential storage.
+- `submodules/{{APP_NAME}}-desktop/` — Tauri v2 + Rust desktop application (macOS, Windows & Linux), IPC commands, capability ACLs, webview CSP, OS keyring storage.
 - `submodules/Software Factory.net/` — Next.js 15 App Router website, React 19, TypeScript, static export.
 
 ## Available skills
@@ -52,7 +52,8 @@ When auditing the {{APP_NAME_TITLE}} ecosystem, prioritize these domain-specific
 - **Service Bus message integrity**: Verify message serialization and ensure unauthenticated parties cannot publish to Azure Service Bus topics/queues.
 
 ### 4. Mobile & Desktop Client Security (`{{APP_NAME}}-mobile`, `{{APP_NAME}}-desktop`)
-- **Secret protection**: Verify no private API keys, signing secrets, or credentials are baked into client Dart code or git history.
+- **Secret protection**: Verify no private API keys, signing secrets, updater private keys, or credentials are baked into client Dart/JS/Rust code or git history.
+- **Tauri desktop security (`{{APP_NAME}}-desktop`)**: Audit `src-tauri/capabilities/*.json` for least-privilege scopes, verify strict CSP in `tauri.conf.json`, inspect `#[tauri::command]` handlers for path traversal/injection/unrestricted shell execution, and confirm secrets use OS keyring storage rather than `localStorage`.
 - **Local persistence**: Ensure sensitive session tokens or user identifiers stored in `SharedPreferences` or `FlutterSecureStorage` are encrypted and not readable in plain text backups.
 - **Deep-link handling**: Validate URI schemes and intent filters against open redirect or unauthorized action execution.
 

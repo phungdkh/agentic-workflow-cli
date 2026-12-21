@@ -12,7 +12,7 @@ import { parseTechnologies, createTechnologySelection } from '../lib/technologie
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const CLI = path.join(ROOT, 'bin/software-factory.js');
 const roles = ['backend-dev', 'mobile-dev', 'desktop-app-dev', 'web-dev'];
-const profiles = ['dotnet-api', 'flutter-mobile', 'flutter-desktop', 'react-web'];
+const profiles = ['dotnet-api', 'flutter-mobile', 'tauri-desktop', 'react-web'];
 
 function verifySelection(target, expectedProfiles, signalr = false) {
   const selection = JSON.parse(fs.readFileSync(path.join(target, '.agents/technology-stack.json'), 'utf8'));

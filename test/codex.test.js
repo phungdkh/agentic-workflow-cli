@@ -70,7 +70,7 @@ describe('Codex support', () => {
   it('generates native roles and working hooks through the npm initializer', async () => {
     const target = fs.mkdtempSync(path.join(os.tmpdir(), 'codex npm space-'));
     try {
-      await runInit('codex-demo', { target, technologies: 'dotnet-api,flutter-mobile,flutter-desktop,react-web', skipSkills: true, skipSubmodules: true, yes: true });
+      await runInit('codex-demo', { target, technologies: 'dotnet-api,flutter-mobile,tauri-desktop,react-web', skipSkills: true, skipSubmodules: true, yes: true });
       verifyWorkspace(target);
     } finally {
       fs.rmSync(target, { recursive: true, force: true });
@@ -79,8 +79,8 @@ describe('Codex support', () => {
 
   const bash = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash';
   const shells = [
-    { name: 'PowerShell', executable: 'pwsh', args: ['-NoProfile', '-File', path.join(ROOT, 'init-agent-workflow.ps1'), '-AppName', 'codex-demo', '-SkipSkills', '-SkipSubmodules', '-Technologies', 'dotnet-api,flutter-mobile,flutter-desktop,react-web', '-Yes'], targetFlag: '-TargetDir' },
-    { name: 'Bash', executable: bash, args: [path.join(ROOT, 'init-agent-workflow.sh').replaceAll('\\', '/'), 'codex-demo', '--skip-skills', '--skip-submodules', '--technologies', 'dotnet-api,flutter-mobile,flutter-desktop,react-web', '-y'], targetFlag: '--target' },
+    { name: 'PowerShell', executable: 'pwsh', args: ['-NoProfile', '-File', path.join(ROOT, 'init-agent-workflow.ps1'), '-AppName', 'codex-demo', '-SkipSkills', '-SkipSubmodules', '-Technologies', 'dotnet-api,flutter-mobile,tauri-desktop,react-web', '-Yes'], targetFlag: '-TargetDir' },
+    { name: 'Bash', executable: bash, args: [path.join(ROOT, 'init-agent-workflow.sh').replaceAll('\\', '/'), 'codex-demo', '--skip-skills', '--skip-submodules', '--technologies', 'dotnet-api,flutter-mobile,tauri-desktop,react-web', '-y'], targetFlag: '--target' },
   ];
   for (const shell of shells) {
     const available = spawnSync(shell.executable, ['--version'], { stdio: 'ignore' }).status === 0;

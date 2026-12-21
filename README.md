@@ -167,7 +167,7 @@ SignalR service (off by default). Repository prompts cover only selected compone
 |---|---|---|
 | `dotnet-api` | `backend-dev` | `.agents/architectures/dotnet-api.md` |
 | `flutter-mobile` | `mobile-dev` | `.agents/architectures/flutter-mobile.md` |
-| `flutter-desktop` | `desktop-app-dev` | `.agents/architectures/flutter-desktop.md` |
+| `tauri-desktop` | `desktop-app-dev` | `.agents/architectures/tauri-desktop.md` |
 | `react-web` | `web-dev` | `.agents/architectures/react-web.md` |
 
 Initialization writes `.agents/technology-stack.json` with the selected technologies,
@@ -241,7 +241,7 @@ supply component Git URLs explicitly. Self-managed GitLab can use its own
 | `--without-signalr` | Skip the SignalR prompt in interactive mode | |
 | `--backend-repo`, `--mobile-repo`, `--web-repo`, `--signalr-repo` | Custom Git URL for a selected component | SSH URL under `your-org` |
 | `--no-git` | Skip Git initialization and initial commit | `false` |
-| `--with-desktop` | Include optional desktop submodule (`<app>-desktop` for macOS & Windows) | `false` |
+| `--with-desktop` | Include optional desktop submodule (`<app>-desktop` for macOS, Windows & Linux) | `false` |
 | `--desktop-repo <url>` | Custom Git URL for the desktop submodule (implies `--with-desktop`) | `git@github.com:your-org/<app>-desktop.git` |
 | `--skip-skills` | Skip installing the 97 skills library | `false` |
 | `--skip-submodules` | Skip git submodule configuration | `false` |
@@ -260,17 +260,17 @@ Running `Software Factory init` generates a self-contained AI agent workspace:
 | **Workflow Rules** | `AGENTS.md` | Shared rules, `grilling` clarification gate, CodeGraph-first instructions, and submodule routing for Antigravity and Codex. |
 | **Codex Configuration** | `.codex/agents/*.toml`, `.codex/hooks.json` | Selected developer roles, four shared roles, and a shell command guard; inherits session model and permissions. |
 | **Technology Selection** | `.agents/technology-stack.json` | Selected technologies, architecture references, roles, and submodule configuration. |
-| **Architectures** | `.agents/architectures/*.md` | Selected .NET, Flutter mobile/desktop, and React guidance, referenced by developer agents. |
+| **Architectures** | `.agents/architectures/*.md` | Selected .NET, Flutter mobile, Tauri + Rust desktop, and React guidance, referenced by developer agents. |
 | **`business-analyst`** | `.agents/agents/business-analyst.md` | Requirements elicitation (`grilling` + `domain-modeling`), BPMN/Mermaid process modeling, and contract scoping. |
 | **`backend-dev`** | `.agents/agents/backend-dev.md` | ASP.NET Core 10 Minimal APIs, PostgreSQL 16+ (EF Core 10, JSONB), IMemoryCache, Service Bus worker, SignalR. |
 | **`mobile-dev`** | `.agents/agents/mobile-dev.md` | Flutter 3.x, Riverpod 3 code-gen, billing abstraction (two-phase commit), dynamic localization, SignalR client. |
-| **`desktop-app-dev`** | `.agents/agents/desktop-app-dev.md` | Flutter Desktop (macOS & Windows), adaptive desktop layouts, window/tray management, native FFI/MethodChannel bridges, desktop packaging & signing. |
+| **`desktop-app-dev`** | `.agents/agents/desktop-app-dev.md` | Tauri v2 + Rust desktop (macOS, Windows & Linux), typed frontend IPC, capability ACLs/CSP, window/tray management, desktop packaging & signing. |
 | **`web-dev`** | `.agents/agents/web-dev.md` | React and TypeScript, accessible forms, rendering strategy, API integration, and visual design. |
 | **`marketing-specialist`** | `.agents/agents/marketing-specialist.md` | Facebook Fanpage management, viral debate campaigns, App Store Optimization (ASO), paid ads, and growth loops. |
 | **Safety Guard Hook** | `.agents/hooks.json`<br/>`.agents/scripts/command_guard.cjs`<br/>`.agents/scripts/command_guard.py` | Cross-platform lifecycle `PreToolUse` hook protecting against destructive shell commands on macOS, Linux, and Windows. |
 | **Product Marketing** | `.agents/product-marketing.md` | Customized positioning, audience personas, brand voice, and operating rules for marketing. |
 | **IDE Settings** | `.vscode/settings.json` | Optimized execution policies for Antigravity. |
-| **Skills Library** | `.agents/skills/` | Complete library of 97 specialized skills (grilling, domain modeling, architecture, dotnet, flutter, desktop macOS/Windows, marketing). |
+| **Skills Library** | `.agents/skills/` | Complete library of 97 specialized skills (grilling, domain modeling, architecture, dotnet, flutter, Tauri/Rust desktop, marketing). |
 | **Submodules** | `submodules/` | Only selected backend, mobile, desktop, and web components; central `Software Factory-signalr` is opt-in. |
 
 ---
