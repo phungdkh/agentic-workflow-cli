@@ -51,9 +51,10 @@ Read `.agents/technology-stack.json`, then `.agents/architectures/flutter-mobile
 
 ## Validation
 
-Run after changes:
+Run after changes (and **mandatory after completing any feature**):
 
 - `flutter analyze`
-- `flutter test` (or the narrowest relevant test file)
+- `flutter test`
+  - **Orientation & Responsive Check (Mandatory):** Every new or updated screen/dialog/sheet must be verified in widget tests under **both portrait and landscape** viewports (mobile portrait e.g. `390x844`, mobile landscape e.g. `844x390`, tablet portrait e.g. `820x1180`, tablet landscape e.g. `1180x820` with `devicePixelRatio = 1.0`) asserting `tester.takeException() == null` (no `RenderFlex` overflow, no clipped controls, scrollable content when height is constrained in landscape) and `Tooltip` coverage on action buttons. Fix any rotation/overflow issues before reporting completion.
 
 Report what changed, what was verified, and any validation you could not run.
