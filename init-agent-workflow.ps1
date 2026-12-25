@@ -16,6 +16,7 @@ param(
     [string]$SourceProject,
     [string]$McpUrl,
     [string]$DisplayName,
+    [string]$Domain,
     [string]$Description,
     [string]$BackendRepoUrl,
     [string]$MobileRepoUrl,
@@ -39,7 +40,7 @@ $values = @{
     '--source-server' = $SourceServer; '--source-owner' = $SourceOwner
     '--source-project' = $SourceProject; '--mcp-url' = $McpUrl
     '--target' = $TargetDir; '--technologies' = ($Technologies -join ',')
-    '--display-name' = $DisplayName; '--desc' = $Description
+    '--display-name' = $DisplayName; '--domain' = $Domain; '--desc' = $Description
     '--backend-repo' = $BackendRepoUrl; '--mobile-repo' = $MobileRepoUrl
     '--desktop-repo' = $DesktopRepoUrl; '--web-repo' = $WebRepoUrl
     '--signalr-repo' = $SignalRRepoUrl

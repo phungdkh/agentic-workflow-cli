@@ -12,7 +12,7 @@ args=()
 positionals=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    -t|--target|-d|--display-name|--desc|--description|--technologies|--backend-repo|--mobile-repo|--desktop-repo|--web-repo|--signalr-repo|--source-server|--source-owner|--source-project|--mcp-url)
+    -t|--target|-d|--display-name|--domain|--desc|--description|--technologies|--backend-repo|--mobile-repo|--desktop-repo|--web-repo|--signalr-repo|--source-server|--source-owner|--source-project|--mcp-url)
       if [[ $# -lt 2 ]]; then echo "$1 requires a value." >&2; exit 1; fi
       args+=("$1" "$2")
       shift 2

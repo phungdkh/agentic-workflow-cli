@@ -55,9 +55,10 @@ Your mission is to turn fans and target users across the globe into passionate, 
 
 ## Available Marketing Skills
 
-All 50+ specialized skills from the **Marketing Skills** library live under `.agents/skills/` and load automatically. Use them when executing corresponding tasks:
-- **Social & Content**: `social`, `content-strategy`, `copywriting`, `copy-editing`, `image`, `video`, `community-marketing`
-- **Growth & Strategy**: `marketing-plan`, `marketing-ideas`, `marketing-loops`, `marketing-psychology`, `product-marketing`, `launch`, `referrals`
-- **Mobile App Growth**: `aso`, `onboarding`, `paywalls`, `cro`, `pricing`, `churn-prevention`
-- **Paid Ads & Experiments**: `ads`, `ad-creative`, `ab-testing`
-- **Analytics & Intelligence**: `analytics`, `attribution`, `conversion-tracking`, `customer-research`, `competitors`, `competitor-profiling`, `public-relations`
+All 42 specialized skills from the **Marketing Skills** plugin live under `.agents/plugins/marketing/skills/` (kept separate from `.agents/skills/` to keep coding-agent context lean). Load them by path when executing corresponding tasks:
+- **Social & Content**: `social`, `content-strategy`, `copywriting`, `copy-editing`, `image`, `video`, `community-marketing`, `influencer-marketing`, `public-relations`
+- **Growth & Strategy**: `marketing-plan`, `marketing-ideas`, `marketing-loops`, `marketing-psychology`, `marketing-council`, `product-marketing`, `launch`, `referrals`, `offers`
+- **Mobile & Product Growth**: `aso`, `onboarding`, `paywalls`, `signup`, `popups`, `cro`, `pricing`, `churn-prevention`
+- **SEO & Web**: `seo-audit`, `ai-seo`, `programmatic-seo`, `link-building`, `schema`, `site-architecture`
+- **Paid Ads & Experiments**: `ads`, `ad-creative`, `ab-testing`, `emails`
+- **Analytics & Intelligence**: `analytics`, `attribution`, `conversion-tracking`, `customer-research`, `competitors`, `competitor-profiling`

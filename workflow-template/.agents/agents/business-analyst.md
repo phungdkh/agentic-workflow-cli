@@ -34,10 +34,21 @@ apply only when that component or integration is selected.
 
 Understand the {{APP_NAME_PASCAL}} ecosystem and cross-submodule boundaries:
 
-- `submodules/{{APP_NAME}}-backend/` — ASP.NET Core 10 REST + gRPC API, PostgreSQL 16+ persistence (EF Core 10, JSONB, relational transactions), IMemoryCache multi-tier caching, Azure Service Bus debounced worker, server-side IAP verification, purchase ledger (`purchase_records`), anti-replay protection.
-- `submodules/Software Factory-signalr/` — Central ASP.NET Core 10 SignalR microservice host shared across all Software Factory apps.
-- `submodules/{{APP_NAME}}-mobile/` — Flutter mobile application, Riverpod state management, real store In-App Purchases (StoreKit & Google Play Billing abstracted under `lib/core/billing/`), multi-language localization, action/voting UI.
-- `submodules/{{APP_NAME}}-desktop/` *(when present)* — Tauri v2 + Rust desktop application for macOS, Windows, and Linux, typed frontend IPC (React + TypeScript + Vite by default), capability ACLs, window/tray management, OS keyring storage, optional SignalR client.
+<!-- if:dotnet-api -->
+- `submodules/{{APP_NAME}}-backend/` — ASP.NET Core 10 REST + gRPC API, PostgreSQL 16+ persistence (EF Core 10, JSONB, relational transactions), `HybridCache` / `IMemoryCache`, background workers, server-side IAP verification, purchase ledger (`purchase_records`), and anti-replay protection.
+<!-- endif -->
+<!-- if:signalr -->
+- `submodules/agentic-workflow-signalr/` — Central ASP.NET Core 10 SignalR microservice host shared across all Agentic Workflow apps.
+<!-- endif -->
+<!-- if:flutter-mobile -->
+- `submodules/{{APP_NAME}}-mobile/` — Flutter mobile application, Riverpod state management, real store In-App Purchases (StoreKit & Google Play Billing abstracted under `lib/core/billing/`), multi-language localization, and responsive mobile/tablet UI.
+<!-- endif -->
+<!-- if:tauri-desktop -->
+- `submodules/{{APP_NAME}}-desktop/` — Tauri v2 + Rust desktop application for macOS, Windows, and Linux, typed frontend IPC (React + TypeScript + Vite by default), capability ACLs, window/tray management, OS keyring storage, optional SignalR client.
+<!-- endif -->
+<!-- if:react-web -->
+- `submodules/{{APP_NAME}}-web/` — React + TypeScript web application (Vite SPA or Next.js SSR/SSG based on rendering requirements).
+<!-- endif -->
 
 ## Business Analysis Checklist
 

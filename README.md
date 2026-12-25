@@ -235,6 +235,7 @@ supply component Git URLs explicitly. Self-managed GitLab can use its own
 | `[app_name]` | Application identifier in `kebab-case` | Prompts interactively / current dir |
 | `-t, --target <dir>` | Path to target repository directory | Current directory (`.`) |
 | `-d, --display-name <name>` | Formatted display name (e.g. "My Application") | TitleCase of `app_name` |
+| `--domain <domain>` | Primary domain for package naming (e.g. `example.com` → `com.example.*`) | `example.com` |
 | `--desc <description>` | One-line app description and domain focus | Default platform description |
 | `--technologies <list>` | Comma-separated technology IDs from the table above | Required in scripted mode |
 | `--with-signalr` | Include the shared .NET SignalR service | `false` |
@@ -243,7 +244,7 @@ supply component Git URLs explicitly. Self-managed GitLab can use its own
 | `--no-git` | Skip Git initialization and initial commit | `false` |
 | `--with-desktop` | Include optional desktop submodule (`<app>-desktop` for macOS, Windows & Linux) | `false` |
 | `--desktop-repo <url>` | Custom Git URL for the desktop submodule (implies `--with-desktop`) | `git@github.com:your-org/<app>-desktop.git` |
-| `--skip-skills` | Skip installing the 97 skills library | `false` |
+| `--skip-skills` | Skip installing the 55 core & dev skills library | `false` |
 | `--skip-submodules` | Skip git submodule configuration | `false` |
 | `-y, --yes` | Non-interactive mode (requires `--technologies`) | `false` |
 | `-h, --help` | Display command-line help | |
@@ -270,8 +271,9 @@ Running `Software Factory init` generates a self-contained AI agent workspace:
 | **Safety Guard Hook** | `.agents/hooks.json`<br/>`.agents/scripts/command_guard.cjs`<br/>`.agents/scripts/command_guard.py` | Cross-platform lifecycle `PreToolUse` hook protecting against destructive shell commands on macOS, Linux, and Windows. |
 | **Product Marketing** | `.agents/product-marketing.md` | Customized positioning, audience personas, brand voice, and operating rules for marketing. |
 | **IDE Settings** | `.vscode/settings.json` | Optimized execution policies for Antigravity. |
-| **Skills Library** | `.agents/skills/` | Complete library of 97 specialized skills (grilling, domain modeling, architecture, dotnet, flutter, Tauri/Rust desktop, marketing). |
-| **Submodules** | `submodules/` | Only selected backend, mobile, desktop, and web components; central `Software Factory-signalr` is opt-in. |
+| **Skills Library** | `.agents/skills/` | Core & dev library of 55 specialized skills (grilling, domain modeling, architecture, dotnet, flutter, Tauri/Rust desktop). |
+| **Marketing Plugin** | `.agents/plugins/marketing/skills/` | Optional plugin bundling all 42 marketing, ASO, SEO, CRO, copywriting, ads, and analytics skills to keep default skill context lean. |
+| **Submodules** | `submodules/` | Only selected backend, mobile, desktop, and web components; central `agentic-workflow-signalr` is opt-in. |
 
 ---
 
@@ -305,5 +307,5 @@ Software Factory-cli/
 │   └── .gitattributes           # Gitattributes for target repository
 ├── test/
 │   └── cli.test.js              # Automated test suite (npm test)
-└── skills/                      # 97 specialized skills
+└── skills/                      # 55 core & dev skills (42 marketing skills live in workflow-template/.agents/plugins/marketing/skills/)
 ```

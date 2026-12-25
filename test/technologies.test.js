@@ -45,7 +45,7 @@ describe('Technology and architecture selection', () => {
     const target = fs.mkdtempSync(path.join(os.tmpdir(), 'factory interactive-'));
     const descriptor = Object.getOwnPropertyDescriptor(process.stdin, 'isTTY');
     const originalCreate = readline.createInterface;
-    const answers = ['', '', '', 'react-web', 'yes', 'n', 'n', 'n', 'y'];
+    const answers = ['', '', 'apps4life.net', '', 'react-web', 'yes', 'n', 'n', 'n', 'y'];
     const prompts = [];
     let closed = false;
     Object.defineProperty(process.stdin, 'isTTY', { value: true, configurable: true });
@@ -57,6 +57,7 @@ describe('Technology and architecture selection', () => {
       await runInit('interactive-app', { target, displayName: 'Interactive', description: 'Test product', skipSkills: true, skipSubmodules: true, noGit: true });
       verifySelection(target, ['react-web'], true);
       assert.match(prompts[0], /Source control server/);
+      assert.ok(prompts.some(prompt => prompt.includes('Primary domain')));
       assert.equal(prompts.filter(prompt => prompt.includes('Which technologies')).length, 2);
       assert.ok(prompts.some(prompt => prompt.includes('SignalR')));
       assert.equal(answers.length, 0);
@@ -127,7 +128,7 @@ describe('Technology and architecture selection', () => {
     assert.deepEqual(selection.submodules.map(sub => sub.url), [
       'git@github.com:your-org/my-app-backend.git', 'git@github.com:your-org/my-app-mobile.git',
       'git@github.com:your-org/my-app-desktop.git', 'git@github.com:your-org/my-app-web.git',
-      'git@github.com:your-org/Software Factory-signalr.git',
+      'git@github.com:your-org/agentic-workflow-signalr.git',
     ]);
   });
 
@@ -158,13 +159,23 @@ describe('Technology and architecture selection', () => {
         env: { ...process.env, GIT_ALLOW_PROTOCOL: 'file' }, stdio: 'pipe',
       });
       const selection = verifySelection(target, ['react-web'], true);
-      assert.deepEqual(selection.submodules.map(sub => sub.path), ['submodules/web-app-web', 'submodules/Software Factory-signalr']);
+      assert.deepEqual(selection.submodules.map(sub => sub.path), ['submodules/web-app-web', 'submodules/agentic-workflow-signalr']);
       const modules = fs.readFileSync(path.join(target, '.gitmodules'), 'utf8');
       assert.match(modules, /web-app-web/);
-      assert.match(modules, /Software Factory-signalr/);
+      assert.match(modules, /agentic-workflow-signalr/);
       assert.doesNotMatch(modules, /web-app-(?:backend|mobile|desktop)/);
       assert.ok(fs.existsSync(path.join(target, 'submodules/web-app-web/.git')));
-      assert.ok(fs.existsSync(path.join(target, 'submodules/Software Factory-signalr/.git')));
+      assert.ok(fs.existsSync(path.join(target, 'submodules/agentic-workflow-signalr/.git')));
     } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  });
+
+  it('replaces {{PACKAGE_PREFIX}} from --domain in generated mobile architecture', async () => {
+    const target = fs.mkdtempSync(path.join(os.tmpdir(), 'factory domain-'));
+    try {
+      await runInit('family-app', { target, domain: 'apps4life.net', technologies: 'flutter-mobile', skipSkills: true, skipSubmodules: true, noGit: true, yes: true });
+      const mobileArch = fs.readFileSync(path.join(target, '.agents', 'architectures', 'flutter-mobile.md'), 'utf8');
+      assert.match(mobileArch, /net\.apps4life\.family-app\/attestation/);
+      assert.doesNotMatch(mobileArch, /Software Factory/i);
+    } finally { fs.rmSync(target, { recursive: true, force: true }); }
   });
 });

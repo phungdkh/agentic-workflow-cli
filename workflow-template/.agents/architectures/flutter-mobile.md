@@ -13,13 +13,13 @@ Apply this guidance for the selected technology recorded in `.agents/technology-
 - Network & Auth: All API calls go through the Dio instance from `createDio()`.
   - `_LocaleInterceptor` injects `Accept-Language: {lang}` and `?lang={lang}`.
   - `_DeviceAuthInterceptor` transparently handles device JWT token lifecycle (5-minute expiry buffer, auto-refresh via `/api/device/refresh`, attaches `Authorization: Bearer <token>`).
-- Device Attestation: `AttestationService` invokes native MethodChannel (`com.Software Factory.{{APP_NAME}}/attestation`) to request Google Play Integrity tokens on Android and App Attest on iOS.
+- Device Attestation: `AttestationService` invokes native MethodChannel (`{{PACKAGE_PREFIX}}.{{APP_NAME}}/attestation`) to request Google Play Integrity tokens on Android and App Attest on iOS.
 - Billing Abstraction: Code lives strictly under `lib/core/billing/`. UI widgets must not touch `in_app_purchase` directly.
   - Android consumables: buy with `autoConsume: false` via `StorePurchaseService`.
   - Two-phase commit: store transaction is held unfinalized in memory and finalized (`consumePurchase` + `completePurchase`) ONLY after backend responds with HTTP 200/201.
   - Result hierarchy: typed via sealed purchase result classes.
-  - Post-Payment Modal Loading: Only after user completes payment, present non-dismissible `VoteProcessingDialog` with real-time feedback. Dismiss cleanly via `finally` block once backend responds and store transaction completes, or on unexpected error.
-- SignalR Streaming (only when selected): `SignalRService` connects to shared `https://Software Factory-signalr.azurewebsites.net`.
+  - Post-Payment Modal Loading: Only after user completes payment, present a non-dismissible processing dialog with real-time feedback. Dismiss cleanly via `finally` block once backend responds and store transaction completes, or on unexpected error.
+- SignalR Streaming (only when selected): `SignalRService` connects to shared `https://agentic-workflow-signalr.azurewebsites.net`.
   - Dynamic text preservation: when live updates arrive, merge incoming numeric values into Riverpod state while strictly preserving in-memory localized strings.
 - Feature-First Layout: `features/{feature}/data/` | `domain/` | `presentation/`.
 - JSON fields match the backend's snake_case contract.
@@ -41,7 +41,7 @@ Production-ready Flutter application using a pinned stable Flutter SDK and Dart,
 - **Authorization:** Apply the strategy matching the selected backend authentication mechanism:
   - **Option A (Identity):** Role-based and permission-based UI authorization via backend user context, centralized in Riverpod providers and `go_router` route guards; prefer permission-based checks over hardcoded roles; handle 401/403 consistently; enforce actual authorization on the backend.
   - **Option B (Device Attestation + Token):** Use backend-provided device permissions, capabilities, and session context centralized in Riverpod providers and `go_router` route guards; treat device attestation as an additional security layer, requiring separate user auth when operations depend on user identity.
-- **Real-time communication:** SignalR encapsulated behind a lifecycle-aware `RealTimeService` connecting to shared `https://Software Factory-signalr.azurewebsites.net`, supporting reconnection, dynamic access token retrieval, connection state synchronized with auth state, and event subscriptions.
+- **Real-time communication:** SignalR encapsulated behind a lifecycle-aware `RealTimeService` connecting to shared `https://agentic-workflow-signalr.azurewebsites.net`, supporting reconnection, dynamic access token retrieval, connection state synchronized with auth state, and event subscriptions.
 - **Data layer:** Repository pattern, typed API services, immutable models, and `json_serializable`/Freezed where appropriate, keeping API contracts separate from presentation logic.
 - **Navigation:** `go_router` with typed routing, deep linking, centralized auth/authz redirects, startup session restoration, and post-auth redirect to intended destinations.
 - **Localization:** Flutter `gen-l10n`, `intl`, and ARB with runtime locale switching and persisted language preferences.

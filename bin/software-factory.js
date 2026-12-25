@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 
 function showHelp() {
   console.log(`
-${c.bold(c.cyan('Software Factory CLI'))} ${c.dim(`v${pkg.version}`)}
+${c.bold(c.cyan('Agentic Workflow CLI'))} ${c.dim(`v${pkg.version}`)}
 ${c.gray('Scaffolding and AI agent workflow generator for new product repositories')}
 
 ${c.bold('USAGE:')}
@@ -35,10 +35,11 @@ ${c.bold('OPTIONS:')}
   ${c.yellow('--backend-repo <url>')}        Custom backend Git URL (also --mobile-repo, --web-repo, --signalr-repo)
   ${c.yellow('-t, --target <dir>')}         Target directory path (defaults to current directory)
   ${c.yellow('-d, --display-name <name>')}   Display name of the application (e.g. "My Application")
+  ${c.yellow('--domain <domain>')}           Primary domain for package naming (e.g. example.com -> com.example.*)
   ${c.yellow('--desc <description>')}        One-line app description / domain focus
   ${c.yellow('--with-desktop')}              Include optional desktop submodule (<app>-desktop for macOS, Windows & Linux)
   ${c.yellow('--desktop-repo <url>')}        Custom Git URL for the desktop submodule (implies --with-desktop)
-  ${c.yellow('--skip-skills')}               Skip copying the 97 skills library
+  ${c.yellow('--skip-skills')}               Skip copying the 55 core & dev skills library
   ${c.yellow('--skip-submodules')}           Skip adding git submodules
   ${c.yellow('--no-git')}                    Skip Git initialization and initial commit
   ${c.yellow('-y, --yes')}                   Non-interactive mode (use defaults for unprovided options)
@@ -67,7 +68,7 @@ function parseOptions(rawArgs) {
     '--mobile-repo': 'mobileRepo', '--desktop-repo': 'desktopRepo',
     '--web-repo': 'webRepo', '--signalr-repo': 'signalrRepo',
     '-t': 'target', '--target': 'target', '-d': 'displayName', '--display-name': 'displayName',
-    '--desc': 'description', '--description': 'description',
+    '--domain': 'domain', '--desc': 'description', '--description': 'description',
   };
   const switches = {
     '-h': 'help', '--help': 'help', '-v': 'version', '--version': 'version',

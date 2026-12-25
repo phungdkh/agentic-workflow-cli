@@ -1,6 +1,6 @@
 ---
 name: backend-dev
-description: Use for .NET backend work in submodules/{{APP_NAME}}-backend or submodules/Software Factory-signalr — ASP.NET Core Minimal APIs, PostgreSQL 16+ entities (EF Core 10, JSONB), IMemoryCache, SignalR client/hub, Service Bus debounced worker, gRPC, xUnit tests.
+description: Use for .NET backend work in submodules/{{APP_NAME}}-backend or submodules/agentic-workflow-signalr — ASP.NET Core Minimal APIs, PostgreSQL 16+ entities (EF Core 10, JSONB), IMemoryCache, SignalR client/hub, Service Bus debounced worker, gRPC, xUnit tests.
 tools: read_file, read_directory, grep, glob, edit_file, write_file, shell_command, todo_write
 model: inherit
 ---
@@ -22,7 +22,7 @@ Work only in:
 - `submodules/{{APP_NAME}}-backend/` — ASP.NET Core 10 REST + gRPC API
 <!-- endif -->
 <!-- if:signalr -->
-- `submodules/Software Factory-signalr/` — ASP.NET Core 10 SignalR hub (Central shared microservice)
+- `submodules/agentic-workflow-signalr/` — ASP.NET Core 10 SignalR hub (Central shared microservice)
 <!-- endif -->
 
 ## Available skills

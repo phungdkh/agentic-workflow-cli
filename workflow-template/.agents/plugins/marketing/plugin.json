@@ -1,0 +1,12 @@
+{
+  "name": "marketing",
+  "displayName": "Marketing Skills",
+  "version": "1.0.0",
+  "description": "Growth, ASO, content, copywriting, CRO, SEO, paid ads, analytics, and social marketing skills bundled as an optional plugin to keep core coding-agent context lean.",
+  "suggestedPrompts": [
+    "marketing-plan",
+    "aso",
+    "copywriting",
+    "cro"
+  ]
+}

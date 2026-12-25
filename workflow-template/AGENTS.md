@@ -21,7 +21,7 @@ Specialized subagents inherit the model selected in the active agent session:
 - `security-auditor` — defensive security audits, vulnerability discovery, threat modeling, and pen-testing across the entire ecosystem (Cloudflare security-audit methodology)
 - `marketing-specialist` — digital marketing, Facebook fanpage & community management, content creation & scheduling, user acquisition campaigns, App Store Optimization (ASO), viral growth loops, and marketing planning
 
-Subagent definitions live in `.agents/agents/`, skills live in `.agents/skills/`, and plugins live in `.agents/plugins/` (including `ponytail` for lazy senior dev YAGNI discipline).
+Subagent definitions live in `.agents/agents/`, core & dev skills live in `.agents/skills/`, and plugins live in `.agents/plugins/` (including `ponytail` for lazy senior dev YAGNI discipline and `marketing` for the 42 growth/ASO/content/SEO/CRO skills).
 
 ## Selected technologies and architecture
 
@@ -118,9 +118,9 @@ Once requirements are clear, the active coding agent prompts the user to choose 
    - Skip `specs/`, `plans/`, and `implements/`.
    - Implement directly or via specialist subagents, run automated verification, and report results.
 2. **Main Flow** (Three-Gate Gated Workflow: `specs -> approved -> plans -> approved -> implements -> approved` for features, cross-submodule changes, or major refactors):
-   - **Phase 1 (Specs)**: Draft `specs/<feature-name>.md` (objective, contracts, edge cases, acceptance criteria) and get `[GATE 1]` approval.
-   - **Phase 2 (Plans)**: Draft `plans/<feature-name>.md` (submodule breakdown, file inventory, execution sequence) and get `[GATE 2]` approval.
-   - **Phase 3 (Implementation)**: Delegate to the selected developer agents listed above, run automated verification, record summary in `implements/<feature-name>.md`, and get `[GATE 3]` approval.
+   - **Phase 1 (Specs)**: Copy `specs/_template.md` to `specs/<feature-name>.md` (objective, contracts, edge cases, acceptance criteria) and get `[GATE 1]` approval.
+   - **Phase 2 (Plans)**: Copy `plans/_template.md` to `plans/<feature-name>.md` (submodule breakdown, file inventory, execution sequence) and get `[GATE 2]` approval.
+   - **Phase 3 (Implementation)**: Delegate to the selected developer agents listed above, run automated verification, record summary in `implements/<feature-name>.md` (using `implements/_template.md`), and get `[GATE 3]` approval.
 
 ### Execution Principles
 
@@ -203,7 +203,7 @@ Delegate to `marketing-specialist` for marketing, social, and growth work:
 - Paid acquisition campaigns on Meta Ads (Facebook & Instagram) and Google App Campaigns
 - High-converting copywriting, viral debate hooks, and social video/reels scripts
 - Conversion rate optimization (install-to-action funnel, IAP paywalls, and push notification re-engagement)
-- Utilizing the 50+ specialized skills from the Marketing Skills library under `.agents/skills/`
+- Utilizing the 42 specialized skills from the Marketing Skills plugin under `.agents/plugins/marketing/skills/`
 
 For cross-cutting work, define the shared contract first (request/response
 shape, event schema, or route), then delegate to the specialist agents and
@@ -219,8 +219,8 @@ whether Git submodule configuration was enabled during initialization.
 <!-- if:signalr -->
 ## Central SignalR Server Rules
 
-All Software Factory apps connect to the central SignalR microservice (`https://Software Factory-signalr.azurewebsites.net`).
-Do NOT spin up separate SignalR servers. Use dedicated hubs (`/hubs/{{APP_NAME}}-live`) or namespaced channels (`/hubs/Software Factory-realtime`).
+All Agentic Workflow apps connect to the central SignalR microservice (`https://agentic-workflow-signalr.azurewebsites.net`).
+Do NOT spin up separate SignalR servers. Use dedicated hubs (`/hubs/{{APP_NAME}}-live`) or namespaced channels (`/hubs/agentic-workflow-realtime`).
 
 <!-- endif -->
 
@@ -234,3 +234,25 @@ Do NOT spin up separate SignalR servers. Use dedicated hubs (`/hubs/{{APP_NAME}}
 - Do not store raw purchase tokens in backend persistence.
 
 <!-- endif -->
+
+## Exact Commands & Submodule Git Conventions
+
+<!-- if:dotnet-api -->
+- **Backend tests** (from `submodules/{{APP_NAME}}-backend`): `dotnet test --nologo`
+- **Backend EF migration** (from `submodules/{{APP_NAME}}-backend`): `dotnet ef migrations add <Name> --project src/{{APP_NAME_PASCAL}}.Api --startup-project src/{{APP_NAME_PASCAL}}.Api --output-dir Migrations`
+<!-- endif -->
+<!-- if:flutter-mobile -->
+- **Mobile l10n & analyze** (from `submodules/{{APP_NAME}}-mobile`): `flutter gen-l10n && flutter analyze`
+- **Mobile tests** (from `submodules/{{APP_NAME}}-mobile`): `flutter test`
+<!-- endif -->
+<!-- if:tauri-desktop -->
+- **Desktop Rust checks** (from `submodules/{{APP_NAME}}-desktop/src-tauri`): `cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test`
+<!-- endif -->
+<!-- if:react-web -->
+- **Web checks** (from `submodules/{{APP_NAME}}-web`): `pnpm lint && pnpm typecheck && pnpm test && pnpm build`
+<!-- endif -->
+- **Submodule `commit and push`**: Commit on `main` in each modified submodule and push `origin main` **first**, then bump the submodule pointer(s) on `main` in this root repo. Never stage `.codegraph/`.
+
+## Domain Conventions
+
+Record project-specific brand tone, canonical entity names, API naming rules, and non-obvious invariants here (or in `GLOSSARY.md` / `docs/adr/` when using `domain-modeling`).
